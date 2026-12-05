@@ -55,6 +55,7 @@ article { max-width: 47rem; }
 #theory-and-methods ~ table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
 #theory-and-methods ~ table th { background: var(--wash); }
 #theory-and-methods ~ table td:last-child { white-space: nowrap; }
+#controller-design ~ table td:last-child { white-space: normal; }
 @media (max-width: 30rem) {
   #deriving-the-equations-of-motion ~ table { font-size: .9375rem; }
   #deriving-the-equations-of-motion ~ table :is(th, td) { padding: .45rem .2rem; hyphens: auto; }
@@ -87,5 +88,5 @@ article:has(h2) { padding-bottom: 80vh; }
   #project-nav { border-top: 1px solid var(--rule); padding: .55rem 1rem .9rem; }
   #project-nav .page-link, #project-nav .section-list a { padding-block: .65rem; }
   main { padding: 2.25rem 1.25rem 3rem; scroll-margin-top: var(--mobile-header); }
-  h2 { scroll-margin-top: calc(var(--mobile-header) + 1rem); }
+  :is(h2, h3, #sway-and-transverse-stability, #partial-thrust-loss) { scroll-margin-top: calc(var(--mobile-header) + 1rem); }
 }

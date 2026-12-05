@@ -419,7 +419,7 @@ When the motors deliver the requested force and moment, substituting their accel
 
 On a sufficiently small compact invariant sublevel of **V** in the four output coordinates, the origin is the largest invariant subset where **V̇** vanishes. LaSalle’s principle therefore gives convergence of all four regulated variables. [LaSalle’s invariance principle](https://underactuated.csail.mit.edu/lyapunov.html)
 
-**Why sway also decays.** A zero distance rate can coexist with motion parallel to the wall. Measure the along-wall coordinate <strong>s<sub>∥</sub></strong> toward starboard when the bow faces the wall. At zero output errors and rates, the kinematics give **u = r = 0**. The remaining equations reduce to
+<strong id="sway-and-transverse-stability">Why sway also decays.</strong> A zero distance rate can coexist with motion parallel to the wall. Measure the along-wall coordinate <strong>s<sub>∥</sub></strong> toward starboard when the bow faces the wall. At zero output errors and rates, the kinematics give **u = r = 0**. The remaining equations reduce to
 
 ~~~math
 \dot v=-\frac{d_v}{m_v}v,\qquad v(t)=v(0)e^{-d_vt/m_v},\qquad
@@ -465,7 +465,7 @@ V(0)<\min\left\{\tfrac12 k_d d_\star^2,\; w k_\psi\right\}.
 
 Reaching **d = 0** requires at least the first energy level. Reaching **|θ| = π/2** requires at least the second. **V** cannot increase. Feasibility of the individual thrusts and clearance of the physical hull require separate checks.
 
-**Partial loss of delivered thrust.** Let <strong>γ<sub>i</sub></strong> be the fraction of the affected motor’s commanded thrust that it delivers. For a smooth nonlinear actuator with zero thrust at zero command, the same local calculation uses the slope of delivered versus commanded thrust at zero. The healthy motor has gain one. The planned trials reduce the remaining **motor power** on either port or starboard, one motor per run. Applying this proof to a power setting requires the simulator’s power-to-thrust relationship.
+<strong id="partial-thrust-loss">Partial loss of delivered thrust.</strong> Let <strong>γ<sub>i</sub></strong> be the fraction of the affected motor’s commanded thrust that it delivers. For a smooth nonlinear actuator with zero thrust at zero command, the same local calculation uses the slope of delivered versus commanded thrust at zero. The healthy motor has gain one. The planned trials reduce the remaining **motor power** on either port or starboard, one motor per run. Applying this proof to a power setting requires the simulator’s power-to-thrust relationship.
 
 The provisional profile gives the same decay rate **δ** in surge and yaw. The following **proposed design gains** place the distance and heading channels’ repeated nominal poles at **−δ**. They specify the input–output feedback linearizing controller analyzed here.
 
@@ -522,3 +522,183 @@ For a fixed <strong>0 &lt; γ<sub>i</sub> ≤ 1</strong>, the poles are **−δ*
 **PD comparison.** For a stationary final waypoint, the PD controller requests zero forward speed and the final heading at or within its default 0.1 m waypoint radius. A boat already at rest there with the requested heading can remain at a small distance error. This explains why final distance error is worth reporting separately for the PD controller. [PD controller settings and waypoint logic](https://github.com/Llong112/uvms-simlab_coral/blob/lance/blueboat/simlab/controllers/blueboat.py#L22-L85)
 
 ## Controller Design
+
+### 1. Controller structure and choice of outputs
+
+The controller regulates two quantities: the boat’s perpendicular distance from the wall and the heading of its bow. Forward thrust changes the approach speed, and the difference between port and starboard thrust produces the turning moment. The desired stopping distance is fixed during each run and can change between runs.
+
+Start with the measured north–east position **p**, heading **ψ**, surge velocity **u**, sway velocity **v**, and yaw rate **r**. Choose a point <strong>p<sub>w</sub></strong> on the wall. The unit normal **n** points from the water toward the wall, and its heading <strong>ψ<sub>f</sub></strong> is measured clockwise from north. Project the displacement to the wall onto this normal to get the perpendicular distance **d**:
+
+~~~math
+p=\begin{bmatrix}x\\y\end{bmatrix},\qquad
+n=\begin{bmatrix}\cos\psi_f\\\sin\psi_f\end{bmatrix},\qquad
+d=n^\top(p_w-p).
+~~~
+
+The outputs are distance error <strong>e<sub>d</sub></strong> and heading error **θ**. Positive distance error means the boat is farther from the wall than the selected distance <strong>d<sub>⋆</sub></strong>. Positive heading error means the bow has turned clockwise from the wall-facing direction.
+
+~~~math
+e_d=d-d_\star,\qquad
+\theta=\operatorname{wrap}_{(-\pi,\pi]}(\psi-\psi_f).
+~~~
+
+Forward motion toward the wall decreases **d**. Projecting the body velocities onto the fixed wall normal gives the distance rate, and the fixed normal makes the heading rate equal to **r**:
+
+~~~math
+\dot e_d=-u\cos\theta+v\sin\theta,\qquad
+\dot\theta=r.
+~~~
+
+Differentiating each velocity and its heading-dependent projection gives
+
+~~~math
+\begin{aligned}
+\ddot e_d
+&=-\dot u\cos\theta+u\sin\theta\,\dot\theta
+  +\dot v\sin\theta+v\cos\theta\,\dot\theta\\
+&=-\dot u\cos\theta+\dot v\sin\theta
+  +(u\sin\theta+v\cos\theta)r,\\
+\ddot\theta&=\dot r.
+\end{aligned}
+~~~
+
+Let <strong>a<sub>u</sub></strong>, <strong>a<sub>v</sub></strong>, and <strong>a<sub>r</sub></strong> denote the surge, sway, and yaw accelerations at zero applied thrust. They follow from the [force and moment balances in Model Derivation](#deriving-the-equations-of-motion).
+
+~~~math
+a_u=\frac{m_vvr-d_u u}{m_u},\qquad
+a_v=\frac{-m_u ur-d_v v}{m_v},\qquad
+a_r=\frac{(m_u-m_v)uv-d_r r}{I_z}.
+~~~
+
+Forward force <strong>F<sub>x</sub></strong> adds surge acceleration, and yaw moment <strong>M<sub>z</sub></strong> adds yaw acceleration. Collecting the zero-thrust contributions to distance acceleration into <strong>a<sub>d</sub></strong> gives
+
+~~~math
+\begin{aligned}
+\ddot e_d
+&=-\left(a_u+\frac{F_x}{m_u}\right)\cos\theta
+  +a_v\sin\theta+(u\sin\theta+v\cos\theta)r\\
+&=a_d-\frac{\cos\theta}{m_u}F_x,\\
+a_d&=-a_u\cos\theta+a_v\sin\theta
+       +(u\sin\theta+v\cos\theta)r,\\
+\ddot\theta&=a_r+\frac{M_z}{I_z}.
+\end{aligned}
+~~~
+
+Both outputs have relative degree two wherever **cos θ** is nonzero. The inputs first appear in the second derivatives, where each can set one output acceleration independently. At a 90° heading error, forward thrust has zero projection onto the wall normal. The design therefore operates in the wall-facing neighborhood <strong>|θ| &lt; π/2</strong>.
+
+### 2. How the Lyapunov function determines the control law
+
+The candidate **V** penalizes distance error, distance rate, heading error, and yaw rate. The weight **w** scales the heading and yaw-rate terms. Differentiating and collecting terms by rate gives the form used in [Stability Analysis](#3-lyapunov-proof-and-controller-structure).
+
+~~~math
+\begin{aligned}
+V&=\tfrac12 k_d e_d^2+\tfrac12\dot e_d^2
+  +w\left[k_\psi(1-\cos\theta)+\tfrac12r^2\right],\\
+\dot V
+&=k_de_d\dot e_d+\dot e_d\ddot e_d
+  +wk_\psi\sin\theta\,r+wr\dot r\\
+&=\dot e_d(k_de_d+\ddot e_d)
+  +wr(k_\psi\sin\theta+\dot r).
+\end{aligned}
+~~~
+
+Choose the target accelerations <strong>μ<sub>d</sub></strong> and <strong>μ<sub>ψ</sub></strong> so the first bracket damps the distance rate and the second damps the yaw rate:
+
+~~~math
+\mu_d=-k_de_d-c_d\dot e_d,\qquad
+\mu_\psi=-k_\psi\sin\theta-c_\psi r.
+~~~
+
+Set the two output accelerations equal to their targets and solve for force and moment. The superscript **c** means “commanded.” The negative projection of forward force onto the distance coordinate determines the sign in the second line.
+
+~~~math
+\begin{aligned}
+a_d-\frac{\cos\theta}{m_u}F_x^c&=\mu_d\\
+\frac{\cos\theta}{m_u}F_x^c&=a_d-\mu_d\\
+F_x^c&=\frac{m_u}{\cos\theta}
+       (a_d+k_de_d+c_d\dot e_d),\\[3pt]
+a_r+\frac{M_z^c}{I_z}&=\mu_\psi\\
+M_z^c&=I_z(-k_\psi\sin\theta-c_\psi r-a_r).
+\end{aligned}
+~~~
+
+The model terms compensate for drag and velocity coupling. The distance and heading terms restore the selected gap and bow direction, while the rate terms damp the approach and turn.
+
+### 3. Gain selection and the two motor commands
+
+The gains <strong>k<sub>d</sub></strong>, <strong>k<sub>ψ</sub></strong>, <strong>c<sub>d</sub></strong>, <strong>c<sub>ψ</sub></strong>, and the weight **w** are positive. Near the desired heading, **sin θ** has slope one. With common stiffness **k** and damping **c**, both local error equations have the same characteristic polynomial. Choose a repeated pole at **−δ**, where **δ** is the provisional model’s natural surge and yaw decay rate:
+
+~~~math
+\begin{aligned}
+\delta&=\frac{d_u}{m_u}=\frac{d_r}{I_z}
+       =\frac{10}{20}=\frac{2}{4}=0.5\ \mathrm{s}^{-1},\\
+\lambda^2+c\lambda+k&=(\lambda+\delta)^2
+=\lambda^2+2\delta\lambda+\delta^2,\\
+k_d=k_\psi&=\delta^2=0.25\ \mathrm{s}^{-2},\\
+c_d=c_\psi&=2\delta=1.0\ \mathrm{s}^{-1}.
+\end{aligned}
+~~~
+
+These are analytically selected gains for the proposed nonlinear controller. With the provisional inertia and damping from Model Derivation, the numerical law uses only the two errors, the distance rate, and the measured body velocities. The force command is in newtons and the yaw moment command is in newton-metres:
+
+~~~math
+\begin{aligned}
+a_d
+&=\tfrac12(u\cos\theta-v\sin\theta)
+  -\tfrac12vr\cos\theta+\tfrac13ur\sin\theta\\
+&=-\tfrac12\dot e_d-\tfrac12vr\cos\theta+\tfrac13ur\sin\theta,\\[2pt]
+F_x^c
+&=\frac{20}{\cos\theta}
+  \left(0.25e_d+0.50\dot e_d
+        -0.50vr\cos\theta+\tfrac13ur\sin\theta\right),\\
+M_z^c
+&=4\left[-0.25\sin\theta-r-\frac{-10uv-2r}{4}\right]\\
+&=10uv-\sin\theta-2r.
+\end{aligned}
+~~~
+
+Each thruster lies **ℓ** = 0.295 m from the centerline. Dividing the yaw moment by this offset gives the port-minus-starboard thrust difference. Adding and subtracting that difference from the force sum gives the port request <strong>T<sub>P</sub><sup>c</sup></strong> and starboard request <strong>T<sub>S</sub><sup>c</sup></strong>:
+
+~~~math
+\begin{aligned}
+T_P^c+T_S^c&=F_x^c,&
+T_P^c-T_S^c&=\frac{M_z^c}{\ell},\\
+T_P^c&=\tfrac12\left(F_x^c+\frac{M_z^c}{\ell}\right),&
+T_S^c&=\tfrac12\left(F_x^c-\frac{M_z^c}{\ell}\right).
+\end{aligned}
+~~~
+
+At the simulator interface the controller sends the commanded body force and yaw moment. The downstream allocator computes these two thrust requests and clips each one independently to the interval from −10 N to +10 N. In the healthy model each motor delivers its clipped thrust. Under a fault, <strong>T<sub>P</sub></strong> and <strong>T<sub>S</sub></strong> denote the thrusts actually delivered after the loss. Their sum and signed difference determine the force and yaw moment on the hull.
+
+_Sign check. With the boat at rest, facing the wall, and 1 m farther away than the selected stopping distance, the nominal law requests 5 N forward and zero yaw moment. Each motor is asked for 2.5 N forward._
+
+### 4. Stability guarantee and robustness
+
+When the motors deliver the requested force and yaw moment, substituting the target accelerations into **V̇** gives
+
+~~~math
+\begin{aligned}
+\dot V
+&=\dot e_d(-c_d\dot e_d)+wr(-c_\psi r)\\
+&=-c_d\dot e_d^2-wc_\psi r^2\le0.
+\end{aligned}
+~~~
+
+Remaining in the set where **V̇** vanishes requires both the distance rate and yaw rate to stay zero. The closed-loop equations then require zero distance error and zero heading error in the wall-facing neighborhood.
+
+With both output errors and rates zero, surge velocity **u** and yaw rate **r** vanish. The remaining sway velocity **v** obeys
+
+~~~math
+\dot v=-\frac{d_v}{m_v}v.
+~~~
+
+The sway damping is positive, so motion parallel to the wall also decays. For the nominal continuous-time model with accurate state feedback and feasible thrust commands, the inspection set is locally exponentially stable. From sufficiently small initial errors in the full vessel state, the boat comes to rest at the selected distance with its bow toward the wall. Its final position along the wall is free. [Transverse linearization in Stability Analysis](#sway-and-transverse-stability)
+
+The planned comparisons pair the nonlinear controller and the PD controller at the same initial state, target distance, fault time, and motor limits. The comparison measures distance error, heading error, time to come to rest within tolerance, and requested thrust. [Results and Comparison](results-and-comparison.md)
+
+| Effect | How it affects the controller | How it is addressed or tested |
+|---|---|---|
+| Motor fault | Losing thrust on one side changes both the applied force and yaw moment. | Test port and starboard separately at 75% and 50% remaining **motor power**, across multiple stopping distances. Each setting needs a verified power-to-thrust mapping in the simulator’s actuator model. The local proof assumes a fixed positive **thrust gain** and feasible commands. [Partial-thrust-loss proof](#partial-thrust-loss) |
+| Saturation | Both motors share the surge and yaw demands. Nominal cancellation holds while the requested force and moment are delivered. | Log requested and delivered thrust for each motor and the time each spends at its forward or reverse limit. |
+| Parameter error or external loads | Incorrect inertia or damping leaves residual acceleration after cancellation. An external force or moment also changes the output accelerations. | The baseline fixes the provisional inertia and drag values and assumes still water with no wind, waves, or external load. Varying the coefficients or applying a known load are proposed sensitivity tests. |
+| Measurement noise | Errors in heading or body velocity affect the computed distance rate and motor commands. | The baseline uses ideal state feedback from simulated pose and body velocity. Compute distance rate from **u**, **v**, and **θ**, and use measured **r** for yaw rate. This avoids differentiating noisy distance or heading samples. Adding measurement noise is a proposed test. |
