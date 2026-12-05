@@ -18,4 +18,4 @@
 
 ## Supporting materials and software
 
-CasADi supplies the plant and controller functions. NumPy processes the logged samples, and Matplotlib generates the three submitted figures. [CasADi](https://web.casadi.org/) · [NumPy](https://numpy.org/) · [Matplotlib](https://matplotlib.org/)
+I used CasADi for the plant and controller functions, NumPy to process the logged samples, and Matplotlib to plot the three figures. [CasADi](https://web.casadi.org/) · [NumPy](https://numpy.org/) · [Matplotlib](https://matplotlib.org/)

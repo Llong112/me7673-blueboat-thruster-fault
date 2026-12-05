@@ -46,29 +46,28 @@ a { color: var(--purple); text-underline-offset: .2em; }
 #project-nav .page-link:hover { color: var(--purple); background: #f0ecf5; }
 #project-nav .page-link[aria-current="page"] { background: var(--wash); box-shadow: inset 3px 0 var(--purple); color: #4c2e77; font-weight: 650; }
 .section-list { border-left: 1px solid #d7cde4; margin: .35rem 0 .7rem 1rem; padding-left: 1rem; }
+.section-list .section-list { margin: .15rem 0 .45rem .1rem; padding-left: .75rem; }
 .section-list a { display: inline-block; text-decoration: none; color: var(--muted); font-size: .9375rem; }
 .section-list a:hover { color: var(--purple); text-decoration: underline; }
 #project-nav .section-list a { padding-block: .2rem; }
 main { min-width: 0; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6.5rem); }
 article { max-width: 47rem; }
-#results-and-comparison ~ p img { display: block; width: 100%; height: auto; }
-#results-and-comparison ~ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-#results-and-comparison ~ table :is(th, td) { padding: .4rem .5rem; text-align: right; border-bottom: 1px solid var(--rule); }
-#results-and-comparison ~ table :is(th, td):first-child { text-align: left; }
-#results-and-comparison ~ table th { background: var(--wash); }
+article:has(> #results-and-comparison) img { display: block; width: 100%; height: auto; }
+article:has(> #results-and-comparison) table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+article:has(> #results-and-comparison) :is(th, td) { padding: .4rem .5rem; text-align: right; border-bottom: 1px solid var(--rule); }
+article:has(> #results-and-comparison) :is(th, td):first-child { text-align: left; }
+article:has(> #results-and-comparison) th { background: var(--wash); }
 @media (max-width: 30rem) {
-  #results-and-comparison ~ table { font-size: .86rem; }
-  #results-and-comparison ~ table :is(th, td) { padding: .35rem .18rem; overflow-wrap: anywhere; }
+  article:has(> #results-and-comparison) table { font-size: .86rem; }
+  article:has(> #results-and-comparison) :is(th, td) { padding: .35rem .18rem; overflow-wrap: anywhere; }
 }
-#theory-and-methods ~ table { width: 100%; border-collapse: collapse; }
-#theory-and-methods ~ table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
-#theory-and-methods ~ table th { background: var(--wash); }
-#theory-and-methods ~ table td:last-child { white-space: nowrap; }
-#controller-design ~ table td:last-child { white-space: normal; }
+article:has(> #theory-and-methods) table { width: 100%; border-collapse: collapse; }
+article:has(> #theory-and-methods) :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
+article:has(> #theory-and-methods) th { background: var(--wash); }
+:is(#theory-and-methods ~ table, details:has(> summary > #deriving-the-equations-of-motion) table) td:last-child { white-space: nowrap; }
 @media (max-width: 30rem) {
-  #deriving-the-equations-of-motion ~ table { font-size: .9375rem; }
-  #deriving-the-equations-of-motion ~ table :is(th, td) { padding: .45rem .2rem; hyphens: auto; }
-  #deriving-the-equations-of-motion ~ table th { overflow-wrap: anywhere; }
+  details:has(> summary > #deriving-the-equations-of-motion) table { font-size: .9375rem; }
+  article:has(> #theory-and-methods) :is(th, td) { padding: .45rem .2rem; hyphens: auto; overflow-wrap: anywhere; }
 }
 .katex:has(> math[display="block"]) { display: block; container-type: inline-size; overflow-x: auto; padding-block: .75rem; }
 .katex > math[display="block"] { width: max-content; margin-inline: auto; }
@@ -79,6 +78,31 @@ h1, h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; line-he
 h1 { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); font-size: clamp(2.3rem, 4.1vw, 3.75rem); letter-spacing: -.038em; }
 h2 { font-size: clamp(1.65rem, 2.4vw, 2rem); margin: 2.25rem 0 .75rem; scroll-margin-top: 2rem; }
 h2:target { color: var(--purple); }
+.subsection { border-bottom: 1px solid var(--rule); }
+.subsection > summary {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  padding: .7rem .3rem;
+  scroll-margin-top: 1rem;
+  cursor: pointer;
+}
+.subsection > summary::-webkit-details-marker { display: none; }
+.subsection > summary::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  flex: none;
+  border: solid var(--purple);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  align-self: flex-start;
+  margin-top: .55rem;
+}
+.subsection[open] > summary::before { transform: rotate(135deg); }
+.subsection > summary > :is(h2, h3, h4, h5, h6) { margin: 0; line-height: 1.35; }
+.subsection > summary:is(:hover, :focus-visible), .subsection > summary:has(:target) { color: var(--purple); }
+.subsection[open] { padding-bottom: .7rem; }
 /* Give even the final empty section room to scroll into position. */
 article:has(h2) { padding-bottom: 80vh; }
 .contents .page-link { display: inline-block; font-weight: 600; text-decoration: none; padding: .2rem 0; }
@@ -89,6 +113,7 @@ article:has(h2) { padding-bottom: 80vh; }
 .menu-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .45rem .7rem; font: inherit; color: var(--purple); border: 1px solid #cbbfd8; border-radius: .35rem; background: white; cursor: pointer; }
 .menu-icon { width: 1rem; height: .62rem; border-block: 2px solid currentColor; }
 @media (max-width: 48rem) {
+  html { scroll-padding-top: var(--mobile-header); }
   body { display: block; }
   .sidebar { z-index: 2; height: auto; max-height: 80vh; max-height: 80dvh; padding: 0; border: 0; border-bottom: 1px solid var(--rule); }
   .sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; min-height: var(--mobile-header); border: 0; }
@@ -96,6 +121,6 @@ article:has(h2) { padding-bottom: 80vh; }
   .brand::before { display: none; }
   #project-nav { border-top: 1px solid var(--rule); padding: .55rem 1rem .9rem; }
   #project-nav .page-link, #project-nav .section-list a { padding-block: .65rem; }
-  main { padding: 2.25rem 1.25rem 3rem; scroll-margin-top: var(--mobile-header); }
-  :is(h2, h3, #sway-and-transverse-stability, #partial-thrust-loss) { scroll-margin-top: calc(var(--mobile-header) + 1rem); }
+  main { padding: 2.25rem 1.25rem 3rem; }
+  article [id], .subsection > summary { scroll-margin-top: 1rem; }
 }

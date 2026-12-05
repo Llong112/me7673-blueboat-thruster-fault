@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'docs-theme/**'
+      - 'hooks/**'
       - 'mkdocs.yml'
       - 'requirements-docs.txt'
       - '.github/workflows/pages.yml'

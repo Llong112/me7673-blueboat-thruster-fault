@@ -24,3 +24,25 @@ document.addEventListener("keydown", (event) => {
 });
 mobile.addEventListener("change", adaptMenu);
 adaptMenu();
+
+function revealFragment() {
+  const target = document.querySelector(":target");
+  let section = target?.closest("details.subsection");
+  if (!section) return;
+  while (section) {
+    section.open = true;
+    section = section.parentElement.closest("details.subsection");
+  }
+  const summary = target.closest("summary");
+  summary?.focus({ preventScroll: true });
+  (summary || target).scrollIntoView({ block: "start" });
+}
+
+window.addEventListener("hashchange", revealFragment);
+// Following the current fragment again after closing it does not fire hashchange.
+document.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a[href]");
+  if (link?.hash && link.href === location.href) revealFragment();
+});
+revealFragment();

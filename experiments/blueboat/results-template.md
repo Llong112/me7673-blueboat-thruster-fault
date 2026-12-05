@@ -1,12 +1,12 @@
 # Results and Comparison
 
-I tested both controllers at multiple stopping distances from the wall ({{targets}} m). The table below and the time histories show the {{target}} m runs. Figure 2 compares settling time and overshoot across all tested distances.
+I tested both controllers at each target gap ({{targets}} m). **{{success}} of {{n}} scored runs settled.** The matched table and the time histories show the {{target}} m runs. Figure 2 compares settling time and overshoot across all tested distances.
 
-The inspection task is to stop at a selected perpendicular distance from a straight wall with the bow facing it. The final position along the wall is free. **{{success}} of {{n}} scored runs settled.** At the {{target}} m target in healthy operation, input–output feedback linearization (IOFL) reached the stopping band sooner and finished closer to the selected distance. It requested **{{efrac:.2f}} times** the PD controller’s squared-thrust effort.
+The boat had to come to rest at the selected perpendicular gap with its bow facing the wall. It could stop anywhere along the wall. With healthy motors at {{target}} m, the nonlinear controller (input–output feedback linearization, IOFL) settled sooner and finished closer to the target than the proportional–derivative (PD) controller. IOFL requested **{{efrac:.2f}} times as much squared-thrust effort** as PD.
 
 ## Matched runs at {{target}} m
 
-The pairs below began from the same position, heading and velocity. RMS covers {{onset}}–{{end}} s, settling time starts at the {{onset}} s marker, and effort integrates squared requested motor thrust over the full run. [Error versus time, Figure 1](assets/blueboat-results/wall-approach.png) · {{metrics}}
+With the port motor at 50% power, IOFL settled in {{oi[settling_s]:.2f}} s and PD in {{op[settling_s]:.2f}} s. Each pair started at the same position, heading, and velocity. I measured root-mean-square (RMS) error from {{onset}} to {{end}} s, including the approach. I counted settling time from the {{onset}} s marker and integrated squared requested thrust over the full run. [Error versus time, Figure 1](assets/blueboat-results/wall-approach.png) · {{metrics}}
 
 | Motor condition | Controller | Distance RMS (m) | Heading RMS (°) | Settling (s) | Requested effort (N²·s) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -17,11 +17,11 @@ The pairs below began from the same position, heading and velocity. RMS covers {
 | Starboard 50% | PD | {{sp[rms_distance_m]:.3f}} | {{sp[rms_heading_deg]:.2f}} | {{sp[settling_s]:.2f}} | {{sp[requested_N2s]:.2f}} |
 | Starboard 50% | IOFL | {{si[rms_distance_m]:.3f}} | {{si[rms_heading_deg]:.2f}} | {{si[settling_s]:.2f}} | {{si[requested_N2s]:.2f}} |
 
-With healthy motors, IOFL reduced distance RMS from {{hp[rms_distance_m]:.3f}} to {{hi[rms_distance_m]:.3f}} m, while heading RMS increased from {{hp[rms_heading_deg]:.2f}}° to {{hi[rms_heading_deg]:.2f}}°. With port power at 50%, IOFL also reduced heading RMS from {{op[rms_heading_deg]:.2f}}° to {{oi[rms_heading_deg]:.2f}}° and used {{oi[requested_N2s]:.2f}} N²·s of requested effort against {{op[requested_N2s]:.2f}} N²·s for PD.
+With healthy motors, switching from PD to IOFL reduced distance RMS error from {{hp[rms_distance_m]:.3f}} to {{hi[rms_distance_m]:.3f}} m and increased heading RMS error from {{hp[rms_heading_deg]:.2f}}° to {{hi[rms_heading_deg]:.2f}}°. With port power at 50%, IOFL reduced heading RMS error from {{op[rms_heading_deg]:.2f}}° to {{oi[rms_heading_deg]:.2f}}° and increased requested effort from {{op[requested_N2s]:.2f}} to {{oi[requested_N2s]:.2f}} N²·s.
 
 ## Experiment setup
 
-Each approach began at rest {{initial}} m from the wall with a {{angle}}° clockwise heading error and zero along-wall displacement. The selected stopping distances were {{targets}} m. Each distance used five independent motor conditions, giving **{{pairs}} matched controller pairs**. In north–east coordinates the wall was at north = 0 and the desired bow heading was north. The PD waypoint lay on the wall normal through the starting position.
+I compared the controllers in **{{pairs}} matched pairs**. At each target distance I tested the five motor conditions in the table. Every scored approach began at rest {{initial}} m from the wall. The bow pointed {{angle}}° clockwise from the wall normal, and the initial along-wall displacement was zero. In north–east coordinates, the wall was at north = 0 and the desired heading was north. I put the PD waypoint on the wall normal through the starting position.
 
 | Motor condition | Port power remaining | Starboard power remaining |
 |---|---:|---:|
@@ -31,27 +31,29 @@ Each approach began at rest {{initial}} m from the wall with a {{angle}}° clock
 | Starboard at 75% | 100% | 75% |
 | Starboard at 50% | 100% | 50% |
 
-**Modeled shaft power remaining** is relative to healthy operation at the same signed, limited motor command. BlueBoat’s surface allocator accepts thrust in newtons. The experiment approximates a fixed-coefficient propeller with thrust magnitude proportional to shaft speed squared and shaft power proportional to speed cubed. Affected thrust is multiplied by the remaining power fraction raised to the two-thirds power, preserving forward or reverse direction. The thrust multipliers were **{{rho75:.4f}}** and **{{rho50:.4f}}**. The model has no calibrated electrical-power measurement. The fault began at {{onset}} s and remained active to {{end}} s. Healthy runs used the same analysis marker.
+The percentages describe **modeled shaft power remaining** relative to a healthy motor at the same signed, clipped thrust command. The allocator takes thrust in newtons. In the fixed-coefficient propeller model, thrust magnitude scales with shaft speed squared and shaft power with shaft speed cubed. I therefore multiplied the affected motor’s clipped thrust by the power fraction raised to the two-thirds power. The multipliers were **{{rho75:.4f}} at 75% power** and **{{rho50:.4f}} at 50% power**. The sign stays the same in forward and reverse. The model has no calibrated electrical-power measurement.
 
-The headless runner called the installed BlueBoat plant, the selected SimLab feedback controller and the C++ surface allocator used by ROS. Control and physics both stepped at {{hz}} Hz. Both controllers received the same simulated pose and body velocity, with still water, zero external load and no added measurement noise. Neither received the motor condition. The allocator solved for port and starboard requests, clipped each independently at ±10 N, reduced the selected motor’s thrust, and recomputed the force and yaw moment from the two delivered thrusts. [BlueBoat force balances](theory-and-methods.md#deriving-the-equations-of-motion)
+Each fault began at {{onset}} s and stayed on through {{end}} s. I used the same {{onset}} s marker to score the healthy runs.
 
-**Calibration.** Each controller received three gain candidates and two separate healthy approaches: 4.5 m to 1.5 m at −6°, and 5.5 m to 2.5 m at +12°. The common selection rule maximized the number of sustained stops, then minimized mean squared-thrust effort among ties. Scale 1 used the documented PD gains and the proof-based IOFL gains. The winning scales were **{{scale_pd}} for PD** and **{{scale_io}} for IOFL**. These gains were frozen before the scored runs. {{cal_csv}}
+I ran the installed BlueBoat plant with the selected SimLab controller and the C++ thrust allocator used by ROS. The headless runner updated the controller and physics at {{hz}} Hz. Both controllers read the simulated pose and body velocity in still water, with zero external load and no added measurement noise. Neither controller had access to the motor condition. The allocator split each force and moment request between the motors, clipped each request at ±10 N, applied the loss to the affected side, and used the two delivered thrusts to calculate the force and yaw moment on the hull. [BlueBoat force balances](theory-and-methods.md#deriving-the-equations-of-motion)
+
+**Calibration selected gain scale {{scale_pd}} for PD and {{scale_io}} for IOFL.** I tried three scales per controller on two separate healthy approaches. One went from 4.5 m to 1.5 m with an initial heading error of −6°. The other went from 5.5 m to 2.5 m at +12°. Scale 1 used the documented PD gains or the IOFL design gains from the proof. I ranked each scale by the number of sustained stops, then by the lowest mean squared-thrust effort among ties. I fixed the winning gains before the scored runs. {{cal_csv}}
 
 {{calibration}}
 
-The selected PD position, speed, heading and yaw-rate gains were {{kp:g}}, {{ku:g}}, {{kh:g}} and {{kr:g}}. The native guidance points toward the waypoint, reduces forward speed with heading error and caps it at 0.4 m/s. At or inside the 0.10 m radius of the stationary waypoint it requests zero forward speed and switches to the final bow heading. The selected IOFL stiffness in both channels was {{k:g}} s⁻² and damping was {{c:g}} s⁻¹. It controls wall-normal distance directly and leaves along-wall position free. [Controller design](theory-and-methods.md#controller-design)
+PD used gains of {{kp:g}} for position, {{ku:g}} for speed, {{kh:g}} for heading, and {{kr:g}} for yaw-rate damping. It steers toward the waypoint and reduces its requested forward speed as heading error increases, with a speed cap of 0.4 m/s. Within 0.10 m of the stationary waypoint, including the boundary, PD requests zero forward speed and the final bow heading. IOFL regulates the perpendicular gap directly and leaves along-wall position free. Its scored gains were {{k:g}} s⁻² for stiffness and {{c:g}} s⁻¹ for damping in both channels. [Controller design](theory-and-methods.md#controller-design)
 
 ## Stopping performance
 
-A stop required all four conditions simultaneously: absolute distance error ≤ 0.10 m, absolute heading error ≤ 5°, planar speed ≤ 0.05 m/s, and absolute yaw rate ≤ 2°/s. Settling time starts at the {{onset}} s marker and ends at the first sample after which all four conditions hold through {{end}} s, with at least 2 s remaining. The success counts include every scored run. **{{failed}} runs were unreached.**
+**{{failed}} scored runs were marked “unreached.”** To count as settled, the boat had to keep its absolute gap error within 0.10 m and its absolute heading error within 5°. At the same time, planar speed had to stay at or below 0.05 m/s and absolute yaw rate at or below 2°/s. I measured from the {{onset}} s marker to the first sample after which all four limits held through {{end}} s, with at least 2 s left. The counts below include every scored run.
 
 {{counts}}
 
 {{fig1}}
 
-*Figure 1. Wall distance and wrapped heading error at the {{target}} m target. The vertical dotted line marks fault onset, and the shaded bands mark the distance and heading tolerances. Each column uses the same axes. The heading excursion changes with the faulty side even when both controllers ultimately stop.*
+*Figure 1. Wall distance (top) and wrapped heading error (bottom) during the {{target}} m approaches. PD reached {{port_peak_cw:.1f}}° clockwise with port at 50% power and {{starboard_peak_ccw:.1f}}° counterclockwise with starboard at 50%. Both controllers settled in each condition. The columns use the same scales. The dotted line marks fault onset or the matching time in the healthy run. Shading marks the distance and heading tolerances.*
 
-Distance overshoot **O** is the largest incursion of the boat’s reference point inside the selected distance over the full run. Positive distance error <strong>e<sub>d</sub></strong> means the boat is too far from the wall.
+I measured distance overshoot **O** by how far the boat’s reference point traveled inside the target gap during the full run. A positive distance error <strong>e<sub>d</sub></strong> means the boat is still too far from the wall. If it never crosses the target gap, overshoot is zero.
 
 ~~~math
 e_d(t)=d(t)-d_\star,\qquad O=\max\!\left(0,\ d_\star-\min_{0\le t\le T}d(t)\right).
@@ -59,15 +61,15 @@ e_d(t)=d(t)-d_\star,\qquad O=\max\!\left(0,\ d_\star-\min_{0\le t\le T}d(t)\righ
 
 {{fig2}}
 
-*Figure 2. Each marker is one scored approach. P and S identify the reduced motor, and the number gives modeled shaft power remaining in percent. The lower panels show overshoot in centimetres. The maximum across these runs was {{maxover:.3f}} m. An X at the top of a settling panel denotes an unreached stop.*
+*Figure 2. Settling time (top) and distance overshoot in centimetres (bottom) for all {{n}} scored runs. Each marker is one approach. P and S identify the weakened motor, and the number is its percent shaft power remaining. An X at the top of a settling panel would mark an unreached stop. The largest overshoot was {{maxover:.3f}} m.*
 
-At the **{{target}} m target**, the last two columns give the change from the same controller’s healthy run. The paired CSV applies both comparisons to every distance, motor condition and metric: each run against its healthy baseline and against the other controller under the identical condition. {{metrics}} · {{pairs_csv}}
+At {{target}} m, either 50% fault delayed both controllers more than the 75% fault on the same side. The last two columns give each controller’s change in seconds from its own healthy run. In the paired CSV, I also compare each run to the other controller at the same target and motor condition for every metric. {{metrics}} · {{pairs_csv}}
 
 {{detail}}
 
 ## Thrust demand and delivered thrust
 
-Requested thrust measures the correction the controller asks of the motors. Delivered thrust measures the force reaching the vessel after clipping and the fault. Requested effort <strong>J<sub>req</sub></strong> integrates squared thrust over the full {{end}} s. Delivered effort uses the same integral with delivered thrust. Both quantities are in N²·s.
+I measured what the controller requested and what each motor delivered after clipping and power loss. The requested effort <strong>J<sub>req</sub></strong> adds the squared port and starboard requests over the full {{end}} s. I applied the same integral to the delivered thrusts to measure delivered effort. Both efforts have units of N²·s.
 
 ~~~math
 J_{\mathrm{req}}=\int_0^T\left(T_{P,\mathrm{req}}^2+T_{S,\mathrm{req}}^2\right)\,dt.
@@ -75,22 +77,26 @@ J_{\mathrm{req}}=\int_0^T\left(T_{P,\mathrm{req}}^2+T_{S,\mathrm{req}}^2\right)\
 
 {{fig3}}
 
-*Figure 3. Port and starboard requests and deliveries at the {{target}} m target. Each column weakens one motor to 50% modeled shaft power. After the marker, the affected motor delivers {{rho50:.3f}} times its request while it is within limits. Coincident traces on the other motor show full delivery. The horizontal dotted lines are the ±10 N limits.*
+*Figure 3. Requested and delivered motor thrust at the {{target}} m target. Each column shows a different motor at 50% shaft power. From the fault marker onward, the weak motor delivered {{rho50:.3f}} times its clipped request. The other motor’s request and delivery overlap. The horizontal dotted lines mark the ±10 N limits.*
 
 {{effort}}
 
-Peak request is the largest absolute request on either motor. The maximum fraction of time any individual motor clipped in a scored run was **{{clip}}%**. The scored controllers logged **{{fallback}} fallback updates**. On the same machine, pooled median/95th-percentile time per controller call was **{{timing}}**, excluding plant integration, allocation, logging and rendering. The metrics CSV also gives timing per run.
+Peak request is the largest thrust magnitude requested from either motor. Across the scored runs, the highest fraction of time that any one motor clipped was **{{clip}}%**. The controllers logged **{{fallback}} fallback updates**.
+
+I timed the controller calls on the same machine, excluding plant integration, thrust allocation, logging, and rendering. Across the scored runs, the median and 95th-percentile times were **{{timing}}**. The metrics CSV also gives both times for each run.
 
 ## Interpretation
 
-**Healthy accuracy and cost.** At {{target}} m, PD settled in {{hp[settling_s]:.2f}} s and finished {{pdmm:.2f}} mm beyond the requested gap. IOFL settled in {{hi[settling_s]:.2f}} s and finished {{iomm:.2f}} mm beyond it. Post-marker distance RMS fell from {{hp[rms_distance_m]:.3f}} to {{hi[rms_distance_m]:.3f}} m, while heading RMS rose from {{hp[rms_heading_deg]:.2f}}° to {{hi[rms_heading_deg]:.2f}}°. IOFL spent {{hi[requested_N2s]:.2f}} N²·s of requested effort versus {{hp[requested_N2s]:.2f}} N²·s for PD. The residual PD gap is consistent with its waypoint radius.
+**Healthy motors at {{target}} m.** IOFL settled in {{hi[settling_s]:.2f}} s and left a gap {{iomm:.2f}} mm wider than requested. PD settled in {{hp[settling_s]:.2f}} s and left a gap {{pdmm:.2f}} mm too wide. The residual PD gap is consistent with its 0.10 m stationary-waypoint radius, where it requests zero forward speed. IOFL used {{hi[requested_N2s]:.2f}} N²·s of requested thrust effort. PD used {{hp[requested_N2s]:.2f}} N²·s.
 
-**Side and severity.** At {{target}} m, both 75% faults delayed the stop relative to healthy delivery, and both 50% faults delayed it further. At 50% port power the post-marker heading RMS was {{op[rms_heading_deg]:.2f}}° for PD and {{oi[rms_heading_deg]:.2f}}° for IOFL. With starboard weakened it was {{sp[rms_heading_deg]:.2f}}° and {{si[rms_heading_deg]:.2f}}°. In separate diagnostics, reversing the initial heading and swapping the faulty side reproduced each controller’s wall-distance trace and reversed its heading and yaw-rate traces to within 2 × 10⁻⁸ in their native units. The +10° start breaks the symmetry between the two scored approaches. The per-distance contrasts also show where a fault shortened settling, including the mild port fault for PD at 3 m. {{pairs_csv}}
+**Side and severity of the fault.** At {{target}} m, both 75% faults delayed settling relative to healthy motors, and both 50% faults delayed it further. With port at 50% power, heading RMS was {{op[rms_heading_deg]:.2f}}° for PD and {{oi[rms_heading_deg]:.2f}}° for IOFL. With starboard at 50%, those errors were {{sp[rms_heading_deg]:.2f}}° and {{si[rms_heading_deg]:.2f}}°.{{distance_comparison}} {{pairs_csv}}
 
-**What the proof explains.** Both selected channels have positive stiffness and damping, so the nominal local stability argument still applies. The exact partial-loss pole factorization on the theory page used the original gains. For the selected common gains, the faulted motor-coordinate polynomial below still has positive coefficients for a fixed positive thrust fraction <strong>γ<sub>i</sub></strong> up to one. The natural decay rate **δ** is 0.5 s⁻¹. This gives local convergence while commands are feasible. [Partial-thrust-loss derivation](theory-and-methods.md#partial-thrust-loss)
+The scored runs all started with the same +{{angle}}° heading error. To check the effect of the faulty side, I swapped port and starboard and reversed the starting heading in separate diagnostic runs. For each controller, the wall-distance trace matched the original, and the heading and yaw-rate traces matched with their signs reversed, to within 2 × 10⁻⁸ in the logged units.
+
+**What the local proof covers.** Both scored IOFL channels have positive stiffness and damping, so the nominal local stability result still applies. The proof’s exact factorization for partial thrust loss used the original design gains. With the calibrated gains, the motor-coordinate polynomial below has positive coefficients for any fixed thrust fraction <strong>0 &lt; γ<sub>i</sub> ≤ 1</strong>. Here **δ** = 0.5 s⁻¹ is the natural decay rate. Both poles have negative real parts, so nearby errors decay while both thrust requests are feasible. [Partial-thrust-loss derivation](theory-and-methods.md#partial-thrust-loss)
 
 ~~~math
 \lambda^2+\big[\delta(1-\gamma_i)+\gamma_i c\big]\lambda+\gamma_i k=0.
 ~~~
 
-The motor logs separate loss of delivery from command clipping. The smallest reference-point distance was {{mind:.3f}} m; this metric does not measure hull contact. These starts establish performance for the tested approaches. Determining a region of attraction would require varying initial states independently.
+The motor logs show that the loss of delivered thrust in these trials came from the power fault. The smallest gap measured at the boat’s reference point was {{mind:.3f}} m. Hull clearance would require checking the hull boundary against the wall. All scored approaches used the same initial pose and velocity. To estimate the region of attraction, I would vary the initial errors and velocities independently.

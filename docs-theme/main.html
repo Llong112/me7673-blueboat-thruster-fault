@@ -16,8 +16,13 @@
           <a class="page-link" href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title | e }}</a>
           {% if (in_contents or item.active) and item.toc and item.toc.items[0].children %}
             <ul class="section-list">
-              {% for section in item.toc.items[0].children %}
-                <li><a href="{{ item.url | url }}{{ section.url }}">{{ section.title | e }}</a></li>
+              {% for section in item.toc.items[0].children recursive %}
+                <li>
+                  <a href="{{ item.url | url }}{{ section.url }}">{{ section.title | e }}</a>
+                  {% if section.children %}
+                    <ul class="section-list">{{ loop(section.children) }}</ul>
+                  {% endif %}
+                </li>
               {% endfor %}
             </ul>
           {% endif %}

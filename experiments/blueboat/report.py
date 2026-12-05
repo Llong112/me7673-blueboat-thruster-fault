@@ -120,13 +120,25 @@ def render(source, docs):
         us=np.concatenate([v["update_us"][:-1] for k,v in logs.items() if k[0]==n])
         timing.append(f"{n} {np.median(us):.1f}/{np.percentile(us,95):.1f} µs")
     text=(HERE/"results-template.md").read_text()
+    longest_target = max(targets)
+    longest_healthy = lookup["PD", longest_target, "healthy"]
+    longest_port75 = lookup.get(("PD", longest_target, "port75"))
+    distance_comparison = ""
+    if longest_target != target and longest_port75 and longest_port75["success"] and longest_healthy["success"]:
+        distance_comparison = (
+            f" At {longest_target:g} m, PD settled in {time(longest_port75)} s with port at 75% power "
+            f"and {time(longest_healthy)} s with healthy motors."
+        )
     fields=dict(n=len(rows),pairs=len(rows)//2,success=success,failed=len(rows)-success,
         targets=", ".join(f"{d:g}" for d in targets),target=f"{target:g}", hz=cfg["hz"],
+        distance_comparison=distance_comparison,
+        port_peak_cw=np.rad2deg(np.max(logs["PD",target,"port50"]["theta"])),
+        starboard_peak_ccw=-np.rad2deg(np.min(logs["PD",target,"starboard50"]["theta"])),
         initial=cfg["initial_distance_m"],angle=cfg["initial_heading_deg"],
         onset=cfg["fault_onset_s"],end=cfg["duration_s"],counts=counts,detail=detail,effort=effort,
         calibration=cal_table,scale_pd=manifest["selected_scales"]["PD"],scale_io=manifest["selected_scales"]["IOFL"],
         kp=pdata["position_gain"],ku=pdata["speed_gain"],kh=pdata["heading_gain"],kr=pdata["yaw_damping"],
-        k=idata["kd"],c=idata["cd"],timing="; ".join(timing),clip=f"{clip:.3g}",fallback=fallback,
+        k=idata["kd"],c=idata["cd"],timing=" and ".join(timing),clip=f"{clip:.3g}",fallback=fallback,
         hp=hp,hi=hi,op=op,oi=oi,sp=sp,si=si,maxover=max(r["overshoot_m"] for r in rows),
         mind=min(r["min_distance_m"] for r in rows),
         mirror=" and ".join(NAMES),pdmm=hp["final_distance_error_m"]*1000,iomm=hi["final_distance_error_m"]*1000,

@@ -4,6 +4,8 @@ theme:
   name: null
   custom_dir: docs-theme
 plugins: []
+hooks:
+  - hooks/subsections.py
 markdown_extensions:
   - markdown_katex:
       format: mathml
