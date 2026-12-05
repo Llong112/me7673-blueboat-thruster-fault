@@ -18,6 +18,4 @@
 
 ## Supporting materials and software
 
-The stability analysis also draws on Russ Tedrake’s online *Underactuated Robotics* notes and Fossen’s companion model description. [Lyapunov analysis](https://underactuated.csail.mit.edu/lyapunov.html) · [Fossen’s marine craft model](https://www.fossen.biz/html/marineCraftModel.html)
-
 CasADi supplies the plant and controller functions. NumPy processes the logged samples, and Matplotlib generates the three submitted figures. [CasADi](https://web.casadi.org/) · [NumPy](https://numpy.org/) · [Matplotlib](https://matplotlib.org/)

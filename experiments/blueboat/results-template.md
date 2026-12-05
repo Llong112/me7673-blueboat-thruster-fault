@@ -1,5 +1,7 @@
 # Results and Comparison
 
+I tested both controllers at multiple stopping distances from the wall ({{targets}} m). The table below and the time histories show the {{target}} m runs. Figure 2 compares settling time and overshoot across all tested distances.
+
 The inspection task is to stop at a selected perpendicular distance from a straight wall with the bow facing it. The final position along the wall is free. **{{success}} of {{n}} scored runs settled.** At the {{target}} m target in healthy operation, input–output feedback linearization (IOFL) reached the stopping band sooner and finished closer to the selected distance. It requested **{{efrac:.2f}} times** the PD controller’s squared-thrust effort.
 
 ## Matched runs at {{target}} m
@@ -92,7 +94,3 @@ Peak request is the largest absolute request on either motor. The maximum fracti
 ~~~
 
 The motor logs separate loss of delivery from command clipping. The smallest reference-point distance was {{mind:.3f}} m; this metric does not measure hull contact. These starts establish performance for the tested approaches. Determining a region of attraction would require varying initial states independently.
-
-[Commands to select a controller, rerun a case and regenerate the page](assets/blueboat-results/reproduce.txt) · {{kit}}
-
-{{archive}} · {{manifest}} · {{metrics}}
