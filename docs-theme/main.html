@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if not page.is_homepage %}{{ page.title | e }} · {% endif %}{{ config.site_name | e }}</title>
+  <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <link rel="stylesheet" href="{{ 'assets/site.css' | url }}">
+  <script src="{{ 'assets/navigation.js' | url }}" defer></script>
+</head>
+<body>
+  {% macro page_list(in_contents=false) %}
+    <ul class="page-list">
+      {% for item in nav %}
+        <li>
+          <a class="page-link" href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title | e }}</a>
+          {% if (in_contents or item.active) and item.toc and item.toc.items[0].children %}
+            <ul class="section-list">
+              {% for section in item.toc.items[0].children %}
+                <li><a href="{{ item.url | url }}{{ section.url }}">{{ section.title | e }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endmacro %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a class="brand" href="{{ nav.homepage.url | url }}">{{ config.site_name | e }}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="project-nav" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
+    </div>
+    <nav id="project-nav" aria-label="Project navigation">{{ page_list() }}</nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article>
+      {{ page.content }}
+      {% if page.is_homepage %}
+        <nav class="contents" aria-label="Contents">{{ page_list(in_contents=true) }}</nav>
+      {% endif %}
+    </article>
+  </main>
+</body>
+</html>

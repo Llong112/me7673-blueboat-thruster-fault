@@ -1,0 +1,16 @@
+site_name: ME 7673 BlueBoat Thruster Fault Project
+site_url: https://llong112.github.io/me7673-blueboat-thruster-fault/
+theme:
+  name: null
+  custom_dir: docs-theme
+plugins: []
+watch:
+  - docs-theme
+nav:
+  - Home: index.md
+  - project-overview.md
+  - theory-and-methods.md
+  - results-and-comparison.md
+  - code.md
+  - installation-instructions.md
+  - references.md
