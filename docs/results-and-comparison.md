@@ -71,7 +71,7 @@ e_d(t)=d(t)-d_\star,\qquad O=\max\!\left(0,\ d_\star-\min_{0\le t\le T}d(t)\righ
 
 [![Settling time and distance overshoot for every scored run](assets/blueboat-results/performance.png)](assets/blueboat-results/performance.png)
 
-*Figure 2. Settling time (top) and distance overshoot in centimetres (bottom) for all 30 scored runs. Each marker is one approach. P and S identify the weakened motor, and the number is its percent shaft power remaining. An X at the top of a settling panel would mark an unreached stop. The largest overshoot was 0.000 m.*
+*Figure 2. Settling time (top) and distance overshoot in centimetres (bottom) for all 30 scored runs. Each marker is one approach. P and S identify the weakened motor, and the number is its percent shaft power remaining. An X at the top of a settling panel would mark an unreached stop.*
 
 At 2 m, either 50% fault delayed both controllers more than the 75% fault on the same side. The last two columns give each controller’s change in seconds from its own healthy run. In the paired CSV, I also compare each run to the other controller at the same target and motor condition for every metric. [Complete scored metrics (CSV)](assets/blueboat-results/metrics.csv) · [Paired differences (CSV)](assets/blueboat-results/paired-contrasts.csv)
 

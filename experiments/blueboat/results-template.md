@@ -63,7 +63,7 @@ e_d(t)=d(t)-d_\star,\qquad O=\max\!\left(0,\ d_\star-\min_{0\le t\le T}d(t)\righ
 
 {{fig2}}
 
-*Figure 2. Settling time (top) and distance overshoot in centimetres (bottom) for all {{n}} scored runs. Each marker is one approach. P and S identify the weakened motor, and the number is its percent shaft power remaining. An X at the top of a settling panel would mark an unreached stop. The largest overshoot was {{maxover:.3f}} m.*
+*Figure 2. Settling time (top) and distance overshoot in centimetres (bottom) for all {{n}} scored runs. Each marker is one approach. P and S identify the weakened motor, and the number is its percent shaft power remaining. An X at the top of a settling panel would mark an unreached stop.*
 
 At {{target}} m, either 50% fault delayed both controllers more than the 75% fault on the same side. The last two columns give each controller’s change in seconds from its own healthy run. In the paired CSV, I also compare each run to the other controller at the same target and motor condition for every metric. {{metrics}} · {{pairs_csv}}
 

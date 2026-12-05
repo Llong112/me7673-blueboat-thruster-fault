@@ -137,7 +137,7 @@ def render(source, docs):
         calibration=cal_table,scale_pd=manifest["selected_scales"]["PD"],scale_io=manifest["selected_scales"]["IOFL"],
         kp=pdata["position_gain"],ku=pdata["speed_gain"],kh=pdata["heading_gain"],kr=pdata["yaw_damping"],
         k=idata["kd"],c=idata["cd"],timing=" and ".join(timing),
-        hp=hp,hi=hi,op=op,oi=oi,sp=sp,si=si,maxover=max(r["overshoot_m"] for r in rows),
+        hp=hp,hi=hi,op=op,oi=oi,sp=sp,si=si,
         mind=min(r["min_distance_m"] for r in rows),
         mirror=" and ".join(NAMES),pdmm=hp["final_distance_error_m"]*1000,iomm=hi["final_distance_error_m"]*1000,
         efrac=hi["requested_N2s"]/hp["requested_N2s"],rho75=.75**cfg["power_exponent"],rho50=.5**cfg["power_exponent"],
