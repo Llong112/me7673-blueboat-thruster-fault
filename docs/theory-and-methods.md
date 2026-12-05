@@ -156,9 +156,7 @@ The forward force and yaw moment produced by the two thrusters enter Fossen’s 
 
 **Disturbances and uncertainties**
 
-- The baseline uses still water with zero current and omits wind and wave loads.
-- The implemented baseline delivers 100% of each clipped motor command. The planned loss-of-effectiveness tests reduce port thrust to 75% or 50% of its clipped command during the approach. Starboard stays at 100%.
-- The baseline holds the provisional inertia and damping parameters fixed.
+The baseline model assumes still water, no wind or waves, and two healthy thrusters. Planned experiments will introduce a loss of thrust on either the port or starboard side to compare how the two controllers respond.
 
 The inertia matrix **M** contains the effective surge and sway masses <strong>m<sub>u</sub></strong> and <strong>m<sub>v</sub></strong> and the effective yaw inertia <strong>I<sub>z</sub></strong>.
 
