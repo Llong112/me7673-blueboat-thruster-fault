@@ -55,6 +55,11 @@ article { max-width: 47rem; }
 #theory-and-methods ~ table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
 #theory-and-methods ~ table th { background: var(--wash); }
 #theory-and-methods ~ table td:last-child { white-space: nowrap; }
+@media (max-width: 30rem) {
+  #deriving-the-equations-of-motion ~ table { font-size: .9375rem; }
+  #deriving-the-equations-of-motion ~ table :is(th, td) { padding: .45rem .2rem; hyphens: auto; }
+  #deriving-the-equations-of-motion ~ table th { overflow-wrap: anywhere; }
+}
 .katex:has(> math[display="block"]) { display: block; container-type: inline-size; overflow-x: auto; padding-block: .75rem; }
 .katex > math[display="block"] { width: max-content; margin-inline: auto; }
 @container (max-width: 21rem) {

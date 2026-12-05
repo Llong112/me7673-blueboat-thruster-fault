@@ -46,7 +46,7 @@ The heading **ψ** lets us convert surge and sway into north and east velocities
 
 ### Planar equations of motion
 
-We start with Fossen’s marine craft equations and assume the BlueBoat stays level at a constant draft. This lets us omit heave, roll, and pitch and model only surge, sway, and yaw. Gravity and buoyancy act vertically, so they contribute no restoring force or moment in these three directions. We assume still water with no wind or waves, leaving the thrusters as the only applied inputs. We also approximate hydrodynamic drag as linear in velocity.
+Fossen’s planar equation balances the horizontal forces and the yaw moment. Gravity and buoyancy act vertically and contribute no restoring term in this plane.
 
 ~~~math
 M\dot{\nu} + C(\nu)\nu + D\nu = \tau,
@@ -59,7 +59,7 @@ M_z
 \end{bmatrix}.
 ~~~
 
-The three rows describe surge, sway, and yaw, respectively. The first term gives the force or moment required to accelerate the vessel, including the effect of added mass from the surrounding water. The second term, with matrix **C** evaluated at the body velocity **ν**, captures the coupling between translation and rotation. The third term represents linear hydrodynamic drag. In this planar model, the effective inertia matrix **M** and the linear damping matrix **D** are diagonal.
+The three rows describe surge, sway, and yaw, respectively. The first term gives the force or yaw moment required to accelerate the vessel. The second term, with matrix **C** evaluated at the body velocity **ν**, captures the coupling between translation and rotation. The third term represents hydrodynamic drag.
 
 On the right, **τ** contains the forward force <strong>F<sub>x</sub></strong>, sideways force <strong>F<sub>y</sub></strong>, and yaw moment <strong>M<sub>z</sub></strong> delivered by the thrusters. The thruster arrangement determines the zero in the second row and the signs of the other two entries.
 
@@ -75,7 +75,7 @@ y_P = -\ell,
 y_S = +\ell.
 ~~~
 
-Both thrusters act along the boat’s forward axis. Their thrusts therefore add in surge, and neither thruster applies a direct sway force:
+The two thrusts add in surge and produce zero sideways force.
 
 ~~~math
 F_x = T_P + T_S,
@@ -83,14 +83,14 @@ F_x = T_P + T_S,
 F_y = 0.
 ~~~
 
-Each thruster also produces a yaw moment because its line of action is offset from the centerline. For thruster **i**, the vertical component of the moment is
+Each thruster pushes forward or backward along a line offset from the boat’s centerline. This offset produces a yaw moment that turns the boat about its **z**-axis. For thruster **i**, the yaw moment is given by
 
 ~~~math
 (\mathbf{r}_i \times \mathbf{F}_i)_z
 = x_i F_{y,i} - y_i F_{x,i}.
 ~~~
 
-The lateral force component is zero, so only the second term contributes. Substituting the port and starboard offsets gives
+Each thruster acts along the boat’s forward axis, so its sideways force is zero. The first term therefore drops out. The remaining term uses the thruster’s signed distance from the centerline and its forward force. Substituting the port and starboard offsets gives
 
 ~~~math
 \begin{aligned}
@@ -125,7 +125,40 @@ _For example, suppose both thrusters initially deliver equal forward thrust. If 
 
 ### Deriving the equations of motion
 
-We now know the forward force and yaw moment produced by the two thrusters. Substituting these inputs into Fossen’s equation gives the rates of change of the BlueBoat’s surge velocity, sway velocity, and yaw rate.
+The forward force and yaw moment produced by the two thrusters enter Fossen’s equation as inputs and determine the boat’s accelerations together with its inertia, velocity coupling, and drag.
+
+**Model assumptions**
+
+- The hull stays level at constant draft. Its three degrees of freedom are surge, sway, and yaw.
+- Both thrusters act parallel to the forward axis. Positive thrust points toward the bow.
+- The effective inertia matrix **M** is diagonal and includes the modeled added inertia of the surrounding water.
+- The damping matrix **D** is diagonal. Drag is linear in surge velocity, sway velocity, and yaw rate. The active profile sets the quadratic drag coefficients to zero.
+
+**Model parameters**
+
+| Symbol | Physical meaning | Simulation value | Unit |
+|---|---|---:|---|
+| <strong>m<sub>u</sub></strong> | Effective surge mass | 20 | kg |
+| <strong>m<sub>v</sub></strong> | Effective sway mass | 30 | kg |
+| <strong>I<sub>z</sub></strong> | Effective yaw inertia | 4 | kg·m² |
+| <strong>d<sub>u</sub></strong> | Surge damping | 10 | N·s/m |
+| <strong>d<sub>v</sub></strong> | Sway damping | 15 | N·s/m |
+| <strong>d<sub>r</sub></strong> | Yaw damping | 2 | N·m·s/rad |
+| **ℓ** | Centerline to each thruster | 0.295 | m |
+
+- The simulator applies signed drag coefficients −10, −15, and −2 on the right side of the equation. Moving those terms to the left gives the positive damping entries in **D** shown above.
+
+**Input and state constraints**
+
+- The inputs <strong>T<sub>P</sub></strong> and <strong>T<sub>S</sub></strong> are the delivered port and starboard thrusts in newtons. The allocator clips each motor command to a provisional range of −10 N to +10 N. In the healthy simulation, each thruster delivers its clipped command.
+- The planar model enforces no explicit bounds on position (**x**, **y**), heading (**ψ**), or body velocities (**u**, **v**, **r**).
+- The terminal objective is to stop at the desired wall distance with the bow facing the wall. The boat’s final position along the wall is free.
+
+**Disturbances and uncertainties**
+
+- The baseline uses still water with zero current and omits wind and wave loads.
+- The implemented baseline delivers 100% of each clipped motor command. The planned loss-of-effectiveness tests reduce port thrust to 75% or 50% of its clipped command during the approach. Starboard stays at 100%.
+- The baseline holds the provisional inertia and damping parameters fixed.
 
 The inertia matrix **M** contains the effective surge and sway masses <strong>m<sub>u</sub></strong> and <strong>m<sub>v</sub></strong> and the effective yaw inertia <strong>I<sub>z</sub></strong>.
 
@@ -143,8 +176,6 @@ m_u & 0 & 0 \\
 0 & 0 & 4
 \end{bmatrix}.
 ~~~
-
-The simulator uses 20 kg in surge, 30 kg in sway, and 4 kg·m² in yaw. These effective values already include the modeled added inertia of the surrounding water.
 
 The Coriolis matrix **C** uses the surge and sway velocities **u** and **v** to couple translation and yaw.
 
@@ -180,9 +211,7 @@ d_u & 0 & 0 \\
 \end{bmatrix}.
 ~~~
 
-The simulator multiplies **u**, **v**, and **r** by −10, −15, and −2, respectively, and adds those drag forces and moment on the right. Moving them to the left gives the positive entries in **D**. The active profile sets all three quadratic drag coefficients to zero.
-
-Multiplying each matrix by its corresponding vector lets us read the equation one row at a time.
+Multiplying each matrix by its corresponding vector gives the surge, sway, and yaw balances row by row.
 
 ~~~math
 \begin{bmatrix}
@@ -210,7 +239,7 @@ T_P+T_S \\
 \end{bmatrix}.
 ~~~
 
-Reading the rows from top to bottom, we substitute the profile values and the 0.295 m thruster lever arm, then solve for each acceleration.
+Substituting the simulation values and solving each row for acceleration gives
 
 ~~~math
 \begin{aligned}
@@ -220,7 +249,7 @@ Reading the rows from top to bottom, we substitute the profile values and the 0.
 \end{aligned}
 ~~~
 
-Even with zero applied sideways thrust, forward motion combined with turning can produce sway acceleration through the product of surge velocity **u** and yaw rate **r**.
+Even with zero applied sideways force, forward motion combined with turning can produce sway acceleration through the product of surge velocity **u** and yaw rate **r**.
 
 ## Stability Analysis
 
