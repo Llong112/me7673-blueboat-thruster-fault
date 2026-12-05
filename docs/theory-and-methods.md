@@ -423,7 +423,7 @@ If both motors deliver these commands, the restoring terms cancel in **V̇**. Th
 \end{aligned}
 ~~~
 
-On the wall-facing branch, only zero distance and heading errors can keep both rates at zero. In a sufficiently small compact, invariant sublevel set of **V**, the origin is therefore the largest invariant subset of **V̇ = 0** in the four output coordinates. LaSalle’s principle gives convergence of all four. [LaSalle’s invariance principle](https://underactuated.csail.mit.edu/lyapunov.html)
+On the wall-facing branch, only zero distance and heading errors can keep both rates at zero. In a sufficiently small compact, invariant sublevel set of **V**, the origin is therefore the largest invariant subset of **V̇ = 0** in the four output coordinates. LaSalle’s principle gives convergence of all four.
 
 <strong id="sway-and-transverse-stability">The sideways speed also decays.</strong> Holding the gap still allows the boat to slide along the wall. I measure the along-wall coordinate <strong>s<sub>∥</sub></strong> toward starboard when the bow faces the wall. Once both errors and their rates are zero, the kinematics give **u = r = 0**. The sway equation then gives the sideways velocity **v** and the speed along the wall.
 

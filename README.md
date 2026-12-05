@@ -1,4 +1,4 @@
-# CORAL — BlueBoat Wall Inspection With a Weakened Thruster
+# Injecting Virtual Motor Faults into a 3-Degree-of-Freedom Surface Vessel
 
 This submission compares a PD waypoint controller and a nonlinear wall controller under matched healthy and single-motor fault conditions. All 30 scored approaches settled. At the 2 m target with port power at 50%, PD settled in 21.15 s and the nonlinear controller in 13.97 s.
 
@@ -70,7 +70,7 @@ python experiments/blueboat/report.py --from runs/suite --docs reproduced-suite
 
 ## AI use and contributions
 
-I used ChatGPT and OpenAI Codex to help build the project page, automate the simulation runs, and generate graphs from the simulation logs. I specified the wall-inspection objective, chose to vary the desired stopping distance, and selected separate port and starboard fault cases at 75% and 50% remaining motor power.
+I used ChatGPT and OpenAI Codex to help build the project page, generate the LaTeX code for my equations, automate the simulation runs, and generate graphs from the simulation logs. I specified the wall-inspection objective, chose to vary the desired stopping distance, and selected separate port and starboard fault cases at 75% and 50% remaining motor power.
 
 ## Original project proposal
 

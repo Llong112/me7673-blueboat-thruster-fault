@@ -108,8 +108,6 @@ def render(source, docs):
     op,oi=pair("port50"); sp,si=pair("starboard50")
     pdata=next(m["gains"] for m in manifest["scored"] if m["controller"]=="PD")
     idata=next(m["gains"] for m in manifest["scored"] if m["controller"]=="IOFL")
-    clip=max(max(r["clip_port_pct"],r["clip_starboard_pct"]) for r in rows)
-    fallback=sum(r["fallback_updates"] for r in rows)
     success=sum(r["success"] for r in rows)
     cal_table=table(["Gain scale","PD stops / mean effort","IOFL stops / mean effort"],[
         [str(s),*[f"{sum(x['success'] for x in rr)}/{len(rr)} · {np.mean([x['requested_N2s'] for x in rr]):.1f} N²·s"
@@ -138,7 +136,7 @@ def render(source, docs):
         onset=cfg["fault_onset_s"],end=cfg["duration_s"],counts=counts,detail=detail,effort=effort,
         calibration=cal_table,scale_pd=manifest["selected_scales"]["PD"],scale_io=manifest["selected_scales"]["IOFL"],
         kp=pdata["position_gain"],ku=pdata["speed_gain"],kh=pdata["heading_gain"],kr=pdata["yaw_damping"],
-        k=idata["kd"],c=idata["cd"],timing=" and ".join(timing),clip=f"{clip:.3g}",fallback=fallback,
+        k=idata["kd"],c=idata["cd"],timing=" and ".join(timing),
         hp=hp,hi=hi,op=op,oi=oi,sp=sp,si=si,maxover=max(r["overshoot_m"] for r in rows),
         mind=min(r["min_distance_m"] for r in rows),
         mirror=" and ".join(NAMES),pdmm=hp["final_distance_error_m"]*1000,iomm=hi["final_distance_error_m"]*1000,

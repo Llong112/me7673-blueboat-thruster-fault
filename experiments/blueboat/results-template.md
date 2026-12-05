@@ -43,6 +43,8 @@ I ran the installed BlueBoat plant with the selected SimLab controller and the C
 
 PD used gains of {{kp:g}} for position, {{ku:g}} for speed, {{kh:g}} for heading, and {{kr:g}} for yaw-rate damping. It steers toward the waypoint and reduces its requested forward speed as heading error increases, with a speed cap of 0.4 m/s. Within 0.10 m of the stationary waypoint, including the boundary, PD requests zero forward speed and the final bow heading. IOFL regulates the perpendicular gap directly and leaves along-wall position free. Its scored gains were {{k:g}} s⁻² for stiffness and {{c:g}} s⁻¹ for damping in both channels. [Controller design](theory-and-methods.md#controller-design)
 
+To rerun the experiments, first [build and source the ROS 2 Jazzy workspace](https://github.com/Llong112/me7673-blueboat-thruster-fault/blob/main/README.md#build-the-workspace-for-new-simulations). Then open [Run the healthy comparison or the full suite](https://github.com/Llong112/me7673-blueboat-thruster-fault/blob/main/README.md#run-the-healthy-comparison-or-the-full-suite). Use the two `case` commands to compare the controllers at a 2 m stopping distance with healthy motors. Use the `suite` command to run both controllers at all three stopping distances with healthy motors and separate port and starboard faults.
+
 ## Stopping performance
 
 **{{failed}} scored runs were marked “unreached.”** To count as settled, the boat had to keep its absolute gap error within 0.10 m and its absolute heading error within 5°. At the same time, planar speed had to stay at or below 0.05 m/s and absolute yaw rate at or below 2°/s. I measured from the {{onset}} s marker to the first sample after which all four limits held through {{end}} s, with at least 2 s left. The counts below include every scored run.
@@ -80,8 +82,6 @@ J_{\mathrm{req}}=\int_0^T\left(T_{P,\mathrm{req}}^2+T_{S,\mathrm{req}}^2\right)\
 *Figure 3. Requested and delivered motor thrust at the {{target}} m target. Each column shows a different motor at 50% shaft power. From the fault marker onward, the weak motor delivered {{rho50:.3f}} times its clipped request. The other motor’s request and delivery overlap. The horizontal dotted lines mark the ±10 N limits.*
 
 {{effort}}
-
-Peak request is the largest thrust magnitude requested from either motor. Across the scored runs, the highest fraction of time that any one motor clipped was **{{clip}}%**. The controllers logged **{{fallback}} fallback updates**.
 
 I timed the controller calls on the same machine, excluding plant integration, thrust allocation, logging, and rendering. Across the scored runs, the median and 95th-percentile times were **{{timing}}**. The metrics CSV also gives both times for each run.
 

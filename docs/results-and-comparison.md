@@ -47,6 +47,8 @@ I ran the installed BlueBoat plant with the selected SimLab controller and the C
 
 PD used gains of 0.425 for position, 17 for speed, 2.89 for heading, and 1.7 for yaw-rate damping. It steers toward the waypoint and reduces its requested forward speed as heading error increases, with a speed cap of 0.4 m/s. Within 0.10 m of the stationary waypoint, including the boundary, PD requests zero forward speed and the final bow heading. IOFL regulates the perpendicular gap directly and leaves along-wall position free. Its scored gains were 0.180625 s⁻² for stiffness and 0.85 s⁻¹ for damping in both channels. [Controller design](theory-and-methods.md#controller-design)
 
+To rerun the experiments, first [build and source the ROS 2 Jazzy workspace](https://github.com/Llong112/me7673-blueboat-thruster-fault/blob/main/README.md#build-the-workspace-for-new-simulations). Then open [Run the healthy comparison or the full suite](https://github.com/Llong112/me7673-blueboat-thruster-fault/blob/main/README.md#run-the-healthy-comparison-or-the-full-suite). Use the two `case` commands to compare the controllers at a 2 m stopping distance with healthy motors. Use the `suite` command to run both controllers at all three stopping distances with healthy motors and separate port and starboard faults.
+
 ## Stopping performance
 
 **0 scored runs were marked “unreached.”** To count as settled, the boat had to keep its absolute gap error within 0.10 m and its absolute heading error within 5°. At the same time, planar speed had to stay at or below 0.05 m/s and absolute yaw rate at or below 2°/s. I measured from the 1 s marker to the first sample after which all four limits held through 30 s, with at least 2 s left. The counts below include every scored run.
@@ -101,8 +103,6 @@ J_{\mathrm{req}}=\int_0^T\left(T_{P,\mathrm{req}}^2+T_{S,\mathrm{req}}^2\right)\
 | IOFL / Port 50% | 5.71 | 97.70 | 76.92 |
 | PD / Starboard 50% | 4.20 | 72.73 | 46.77 |
 | IOFL / Starboard 50% | 5.71 | 99.92 | 77.25 |
-
-Peak request is the largest thrust magnitude requested from either motor. Across the scored runs, the highest fraction of time that any one motor clipped was **0%**. The controllers logged **0 fallback updates**.
 
 I timed the controller calls on the same machine, excluding plant integration, thrust allocation, logging, and rendering. Across the scored runs, the median and 95th-percentile times were **PD 85.8/109.8 µs and IOFL 27.9/39.0 µs**. The metrics CSV also gives both times for each run.
 
