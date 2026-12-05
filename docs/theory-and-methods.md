@@ -152,11 +152,11 @@ The forward force and yaw moment produced by the two thrusters enter Fossen’s 
 
 - The inputs <strong>T<sub>P</sub></strong> and <strong>T<sub>S</sub></strong> are the delivered port and starboard thrusts in newtons. The allocator clips each motor command to a provisional range of −10 N to +10 N. In the healthy simulation, each thruster delivers its clipped command.
 - The planar model enforces no explicit bounds on position (**x**, **y**), heading (**ψ**), or body velocities (**u**, **v**, **r**).
-- The terminal objective is to stop at the desired wall distance with the bow facing the wall. The boat’s final position along the wall is free.
+- **Inspection objective.** The boat must stop at the selected distance from the wall with its bow facing the wall. The desired stopping distance varies across trials, and the final position along the wall is unrestricted.
 
 **Disturbances and uncertainties**
 
-The baseline model assumes still water, no wind or waves, and two healthy thrusters. Planned experiments will introduce a loss of thrust on either the port or starboard side to compare how the two controllers respond.
+The baseline model assumes still water, no wind or waves, and two healthy thrusters. Planned experiments will reduce the power of either the port or starboard motor, one motor per run, to compare the two controllers.
 
 The inertia matrix **M** contains the effective surge and sway masses <strong>m<sub>u</sub></strong> and <strong>m<sub>v</sub></strong> and the effective yaw inertia <strong>I<sub>z</sub></strong>.
 
