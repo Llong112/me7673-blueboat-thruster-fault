@@ -10,6 +10,8 @@ Su et al. studied how propeller faults affect trajectory tracking in a different
 
 The BlueBoat simulation builds on the ROS 2 UVMS Simulator and SimLab software [\[4\]](references.md#ref-4).
 
+[AI use and contributions](https://github.com/Llong112/me7673-blueboat-thruster-fault/blob/main/README.md#ai-use-and-contributions)
+
 ## Link to Midterm
 
 <!-- Replace this comment with [Midterm](YOUR_URL), substituting the actual midterm URL. -->

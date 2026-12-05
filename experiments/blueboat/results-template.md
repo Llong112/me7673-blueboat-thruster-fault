@@ -2,6 +2,21 @@
 
 The inspection task is to stop at a selected perpendicular distance from a straight wall with the bow facing it. The final position along the wall is free. **{{success}} of {{n}} scored runs settled.** At the {{target}} m target in healthy operation, input–output feedback linearization (IOFL) reached the stopping band sooner and finished closer to the selected distance. It requested **{{efrac:.2f}} times** the PD controller’s squared-thrust effort.
 
+## Matched runs at {{target}} m
+
+The pairs below began from the same position, heading and velocity. RMS covers {{onset}}–{{end}} s, settling time starts at the {{onset}} s marker, and effort integrates squared requested motor thrust over the full run. [Error versus time, Figure 1](assets/blueboat-results/wall-approach.png) · {{metrics}}
+
+| Motor condition | Controller | Distance RMS (m) | Heading RMS (°) | Settling (s) | Requested effort (N²·s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Healthy | PD | {{hp[rms_distance_m]:.3f}} | {{hp[rms_heading_deg]:.2f}} | {{hp[settling_s]:.2f}} | {{hp[requested_N2s]:.2f}} |
+| Healthy | IOFL | {{hi[rms_distance_m]:.3f}} | {{hi[rms_heading_deg]:.2f}} | {{hi[settling_s]:.2f}} | {{hi[requested_N2s]:.2f}} |
+| Port 50% | PD | {{op[rms_distance_m]:.3f}} | {{op[rms_heading_deg]:.2f}} | {{op[settling_s]:.2f}} | {{op[requested_N2s]:.2f}} |
+| Port 50% | IOFL | {{oi[rms_distance_m]:.3f}} | {{oi[rms_heading_deg]:.2f}} | {{oi[settling_s]:.2f}} | {{oi[requested_N2s]:.2f}} |
+| Starboard 50% | PD | {{sp[rms_distance_m]:.3f}} | {{sp[rms_heading_deg]:.2f}} | {{sp[settling_s]:.2f}} | {{sp[requested_N2s]:.2f}} |
+| Starboard 50% | IOFL | {{si[rms_distance_m]:.3f}} | {{si[rms_heading_deg]:.2f}} | {{si[settling_s]:.2f}} | {{si[requested_N2s]:.2f}} |
+
+With healthy motors, IOFL reduced distance RMS from {{hp[rms_distance_m]:.3f}} to {{hi[rms_distance_m]:.3f}} m, while heading RMS increased from {{hp[rms_heading_deg]:.2f}}° to {{hi[rms_heading_deg]:.2f}}°. With port power at 50%, IOFL also reduced heading RMS from {{op[rms_heading_deg]:.2f}}° to {{oi[rms_heading_deg]:.2f}}° and used {{oi[requested_N2s]:.2f}} N²·s of requested effort against {{op[requested_N2s]:.2f}} N²·s for PD.
+
 ## Experiment setup
 
 Each approach began at rest {{initial}} m from the wall with a {{angle}}° clockwise heading error and zero along-wall displacement. The selected stopping distances were {{targets}} m. Each distance used five independent motor conditions, giving **{{pairs}} matched controller pairs**. In north–east coordinates the wall was at north = 0 and the desired bow heading was north. The PD waypoint lay on the wall normal through the starting position.

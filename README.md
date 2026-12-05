@@ -1,6 +1,78 @@
 # CORAL — BlueBoat Wall Inspection With a Weakened Thruster
 
-[References](docs/references.md)
+This submission compares a PD waypoint controller and a nonlinear wall controller under matched healthy and single-motor fault conditions. All 30 scored approaches settled. At the 2 m target with port power at 50%, PD settled in 21.15 s and the nonlinear controller in 13.97 s.
+
+[Results table](docs/results-and-comparison.md#matched-runs-at-2-m) · [Error versus time, Figure 1](docs/assets/blueboat-results/wall-approach.png) · [Per-run metrics](docs/assets/blueboat-results/metrics.csv) · [References](https://llong112.github.io/me7673-blueboat-thruster-fault/references/) · [References in this checkout](docs/references.md)
+
+## Quick Start
+
+### Regenerate the figures and tables from saved logs
+
+Run in Bash on Ubuntu 24.04 (Python 3.12). The report uses NumPy 1.26.4 and Ubuntu’s Matplotlib 3.6.3. It reads the archived samples and manifest and writes all three figures, CSV tables and the Results page to a separate directory. This path requires no ROS installation.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git python3-venv python3-matplotlib
+git clone --depth 1 https://github.com/Llong112/me7673-blueboat-thruster-fault.git submission
+cd submission
+SUBMISSION="$PWD"
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install numpy==1.26.4 -r requirements-docs.txt
+python experiments/blueboat/report.py --from docs/assets/blueboat-results --docs reproduced
+python -m mkdocs build --strict
+```
+
+Open `reproduced/results-and-comparison.md` for the tables and `reproduced/assets/blueboat-results/` for the PNGs and CSVs. The website uses MkDocs 1.6.1 and markdown-katex 202406.1035. [Site dependency manifest](requirements-docs.txt)
+
+### Build the workspace for new simulations
+
+Start from the checkout and activated environment above on an x86-64 Ubuntu 24.04 machine with ROS 2 Jazzy Desktop and the ROS development tools installed. The scored run used Python 3.12.3 and CasADi 3.8.1. Use a new workspace for this checkout. The submission branches contain the scored changes, including the allocator’s Python binding. [ROS setup and simulator prerequisites](https://github.com/Llong112/uvms-simulator_coral/blob/487b427065fdd4335318fa48890211fc5c8bd7d4/README.md#step-2-install-ros-2-jazzy-desktop)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source "$SUBMISSION/.venv/bin/activate"
+WS="$HOME/me7673_ws"
+mkdir -p "$WS/src" "$WS/tools"
+sudo apt-get install -y git-lfs cmake build-essential pkg-config pybind11-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev ros-jazzy-tf-transformations
+git lfs install
+git clone --depth 1 --branch me7673-submission https://github.com/Llong112/uvms-simulator_coral.git "$WS/src/uvms-simulator"
+git clone --depth 1 --branch me7673-submission https://github.com/Llong112/uvms-simlab_coral.git "$WS/src/uvms-simlab"
+git -C "$WS/src/uvms-simulator" checkout --detach 487b427065fdd4335318fa48890211fc5c8bd7d4
+git -C "$WS/src/uvms-simlab" checkout --detach a6025b40690dba4426d5f28a476954ac64909da8
+git -C "$WS/src/uvms-simulator" lfs pull
+git clone --depth 1 --branch 3.8.1 https://github.com/casadi/casadi.git "$WS/tools/casadi"
+cmake -S "$WS/tools/casadi" -B "$WS/tools/casadi-build" -DCMAKE_BUILD_TYPE=Release -DWITH_EXAMPLES=OFF
+cmake --build "$WS/tools/casadi-build" --parallel 2
+sudo cmake --install "$WS/tools/casadi-build"
+sudo ldconfig
+python -m pip install casadi==3.8.1 scipy==1.14.1
+cd "$WS"
+if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then sudo rosdep init; fi
+rosdep update
+rosdep install --from-paths src --ignore-src -y --skip-keys "casadi uvms_controller tf2_broadcaster"
+colcon build --base-paths src --packages-up-to simlab ros2_control_blue_reach_5 --cmake-args -DUVMS_BUILD_DOCS=OFF
+source "$WS/install/setup.bash"
+cd "$SUBMISSION"
+```
+
+### Run the healthy comparison or the full suite
+
+The batch runner uses the sourced ROS packages and advances the plant directly. Both healthy runs start at rest 5 m from the wall with a 10° heading error and use the scored gain scale of 0.85. Separate output directories preserve each controller’s logs.
+
+```bash
+python experiments/blueboat/run.py case --controller PD --target 2 --condition healthy --scale 0.85 --out runs/healthy-PD
+python experiments/blueboat/run.py case --controller IOFL --target 2 --condition healthy --scale 0.85 --out runs/healthy-IOFL
+python experiments/blueboat/run.py suite --out runs/suite
+python experiments/blueboat/report.py --from runs/suite --docs reproduced-suite
+```
+
+## AI use and contributions
+
+I used ChatGPT and OpenAI Codex to help build the project page, automate the simulation runs, and generate graphs from the simulation logs. I specified the wall-inspection objective, chose to vary the desired stopping distance, and selected separate port and starboard fault cases at 75% and 50% remaining motor power.
+
+## Original project proposal
 
 ## Goal
 

@@ -2,6 +2,21 @@
 
 The inspection task is to stop at a selected perpendicular distance from a straight wall with the bow facing it. The final position along the wall is free. **30 of 30 scored runs settled.** At the 2 m target in healthy operation, input–output feedback linearization (IOFL) reached the stopping band sooner and finished closer to the selected distance. It requested **1.95 times** the PD controller’s squared-thrust effort.
 
+## Matched runs at 2 m
+
+The pairs below began from the same position, heading and velocity. RMS covers 1–30 s, settling time starts at the 1 s marker, and effort integrates squared requested motor thrust over the full run. [Error versus time, Figure 1](assets/blueboat-results/wall-approach.png) · [Complete scored metrics (CSV)](assets/blueboat-results/metrics.csv)
+
+| Motor condition | Controller | Distance RMS (m) | Heading RMS (°) | Settling (s) | Requested effort (N²·s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Healthy | PD | 1.081 | 1.79 | 14.45 | 43.37 |
+| Healthy | IOFL | 0.785 | 2.62 | 11.30 | 84.38 |
+| Port 50% | PD | 1.132 | 8.72 | 21.15 | 73.39 |
+| Port 50% | IOFL | 0.829 | 6.19 | 13.97 | 97.70 |
+| Starboard 50% | PD | 1.130 | 9.37 | 21.11 | 72.73 |
+| Starboard 50% | IOFL | 0.830 | 8.94 | 14.39 | 99.92 |
+
+With healthy motors, IOFL reduced distance RMS from 1.081 to 0.785 m, while heading RMS increased from 1.79° to 2.62°. With port power at 50%, IOFL also reduced heading RMS from 8.72° to 6.19° and used 97.70 N²·s of requested effort against 73.39 N²·s for PD.
+
 ## Experiment setup
 
 Each approach began at rest 5 m from the wall with a 10° clockwise heading error and zero along-wall displacement. The selected stopping distances were 1, 2, 3 m. Each distance used five independent motor conditions, giving **15 matched controller pairs**. In north–east coordinates the wall was at north = 0 and the desired bow heading was north. The PD waypoint lay on the wall normal through the starting position.
