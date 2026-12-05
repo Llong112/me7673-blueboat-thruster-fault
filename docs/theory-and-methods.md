@@ -253,90 +253,49 @@ Even with zero applied sideways force, forward motion combined with turning can 
 
 ## Stability Analysis
 
-**With the nonlinear controller, the inspection set is locally exponentially stable under nominal conditions.** If the boat starts near the desired stopping distance, nearly faces the wall, and moves slowly enough, its distance error, heading error, and velocity decay to zero. It can stop anywhere along the wall.
+**With the input–output feedback linearizing controller, the desired inspection set is locally exponentially stable.** Starting close enough to the target, the boat comes to rest at the desired distance with its bow facing the wall. Its final position along the wall can vary.
+
+The distance controller relies on forward thrust having a component toward or away from the wall. When the bow points parallel to the wall, that component is zero, and large errors can also demand more thrust than the motors can deliver.
+
+**Conditions for the nominal proof**
+
+- I hold the target distance fixed and positive. The initial distance and heading errors must be sufficiently small, as must the initial forward speed, sideways speed, and yaw rate.
+- The proof uses the continuous-time model with the assumed inertia and damping, accurate state feedback, and still water with no external load.
+- Both stiffness gains <strong>k<sub>d</sub></strong> and <strong>k<sub>ψ</sub></strong> and both damping gains <strong>c<sub>d</sub></strong> and <strong>c<sub>ψ</sub></strong> must be strictly positive. The Lyapunov function can use any weight **w > 0**.
+- Both healthy motors must deliver their requested thrust. Each command must stay strictly between −10 N and +10 N. [BlueBoat thrust allocator](assets/blueboat-source/blueboat_allocator.hpp.txt)
 
 ### 1. Open-loop equilibria and classification
 
-**With the motors off, drag brings the boat to rest.** Every resting pose is an equilibrium, so the boat can stop at a different distance or heading from the one we want.
-
-I set both delivered thrusts to zero and assume still water with no external load. At equilibrium, all six state derivatives must be zero. The first three give the condition on position and heading below.
+At equilibrium, position, heading, and body velocity are constant. In Fossen’s model, a constant pose requires zero body velocity **ν** because the rotation matrix **J** is invertible. [\[1\]](references.md#ref-1) · [Fossen’s marine craft model](https://www.fossen.biz/html/marineCraftModel.html)
 
 ~~~math
 \dot{\eta}=J(\psi)\nu=0,\qquad
-J(\psi)=
-\begin{bmatrix}
+J(\psi)=\begin{bmatrix}
 \cos\psi&-\sin\psi&0\\
 \sin\psi& \cos\psi&0\\
 0&0&1
 \end{bmatrix},\qquad
-\det J(\psi)=1.
+\det J(\psi)=1 \ \Longrightarrow\ \nu=0.
 ~~~
 
-The rotation matrix **J** has determinant one, so a constant pose requires zero body velocity **ν**. With zero velocity and zero thrust, all three accelerations also vanish. This gives the full set of open-loop equilibria.
+At zero velocity and zero delivered thrust, the force and moment equations also give zero acceleration. The equilibrium set is
 
 ~~~math
 \mathcal E_0=\{(x,y,\psi,0,0,0):\ (x,y)\in\mathbb R^2,\ \psi\in S^1\}.
 ~~~
 
-To see what happens near a resting pose, I linearize at its heading <strong>ψ<sub>e</sub></strong>. The Coriolis terms are products of velocities, so they drop out at first order. The linearized matrix <strong>A<sub>e</sub></strong> is block triangular. Its two diagonal blocks give the factors of the characteristic polynomial.
-
-~~~math
-\begin{aligned}
-A_e&=
-\begin{bmatrix}0_{3\times3}&J(\psi_e)\\0_{3\times3}&-M^{-1}D\end{bmatrix},\\
-\det(\lambda I-A_e)
-&=\lambda^3
-\left(\lambda+\frac{d_u}{m_u}\right)
-\left(\lambda+\frac{d_v}{m_v}\right)
-\left(\lambda+\frac{d_r}{I_z}\right).
-\end{aligned}
-~~~
-
-The three velocity eigenvalues are **−0.5 s⁻¹** because the profile gives the same damping-to-inertia ratio in all three directions (**10/20 = 15/30 = 2/4 = 0.5 s⁻¹**). The three zero eigenvalues correspond to shifts in resting position or heading. To check stability in the nonlinear model, I multiply each force or moment equation by its velocity and add. The coupling terms cancel, and drag removes kinetic energy **K**. [BlueBoat dynamics profile](assets/blueboat-source/blueboat.json.txt)
-
-~~~math
-\begin{aligned}
-K&=\tfrac12(m_u u^2+m_v v^2+I_zr^2),\\
-\dot K
-&=m_u u\dot u+m_v v\dot v+I_zr\dot r\\
-&=u(m_vvr-d_u u)+v(-m_u ur-d_v v)+r((m_u-m_v)uv-d_r r)\\
-&=\underbrace{[m_v-m_u+(m_u-m_v)]}_{0}uvr-d_u u^2-d_v v^2-d_r r^2\\
-&=-10u^2-15v^2-2r^2=-(1\,\mathrm{s}^{-1})K.
-\end{aligned}
-~~~
-
-The common damping-to-inertia ratio **δ** sets the decay rate. Integrating the energy equation gives both the kinetic energy and the size of the body velocity measured with the inertia matrix **M**.
-
-~~~math
-\begin{aligned}
-K(t)&=K(0)e^{-2\delta t},\qquad\delta=0.5\,\mathrm{s}^{-1},\\
-\|\nu(t)\|_M&=\sqrt{2K(t)}=e^{-\delta t}\|\nu(0)\|_M.
-\end{aligned}
-~~~
-
-The boat travels a finite distance and turns through a finite angle before it comes to rest in the limit. Rotating into the map frame preserves horizontal speed. I bound that speed and the yaw rate by decaying exponentials, then integrate the remaining motion from time **t** onward.
-
-~~~math
-\begin{aligned}
-\sqrt{\dot x^2+\dot y^2}&=\sqrt{u^2+v^2}
-\le \sqrt{\frac{2K(0)}{\min(m_u,m_v)}}e^{-\delta t},\\
-|\dot\psi|&=|r|\le\sqrt{\frac{2K(0)}{I_z}}e^{-\delta t},\\
-\int_t^\infty e^{-\delta \sigma}\,d\sigma&=\frac{e^{-\delta t}}{\delta}.
-\end{aligned}
-~~~
-
-**The rest set is globally exponentially stable in velocity for the unconstrained model.** A smaller initial velocity gives less total drift, so each resting pose is Lyapunov stable. A boat released at a neighboring resting pose stays there. A single resting pose therefore cannot attract all nearby trajectories. [Fossen’s marine craft model](https://www.fossen.biz/html/marineCraftModel.html)
+With both motors off in still water, drag slows the boat to rest. Any resting position and heading is an equilibrium, so the boat has no tendency to return to a particular pose.
 
 ### 2. Wall-inspection stability question
 
-For inspection, I want the boat to stop at the selected gap and face the wall. I measure the gap along the unit normal **n**, which points from the water toward the wall. Here **p** is the boat’s map position, <strong>p<sub>w</sub></strong> is any point on the straight wall, and <strong>ψ<sub>f</sub></strong> is the clockwise heading of **n** from north. I choose a positive target distance <strong>d<sub>⋆</sub></strong> and hold it fixed for each run. The equations give the gap **d**, distance error <strong>e<sub>d</sub></strong>, and wrapped heading error **θ**.
+I measure the gap **d** along the unit normal **n**, which points toward the wall. Here **p** is the boat’s position, <strong>p<sub>w</sub></strong> is any point on the wall, and <strong>ψ<sub>f</sub></strong> is the heading of the normal, measured clockwise from north. A positive distance error <strong>e<sub>d</sub></strong> means the boat is farther from the wall than the target <strong>d<sub>⋆</sub></strong>. A positive heading error **θ** means the bow points clockwise from the normal.
 
 ~~~math
 d=n^\top(p_w-p),\qquad e_d=d-d_\star,\qquad
 \theta=\operatorname{wrap}_{(-\pi,\pi]}(\psi-\psi_f).
 ~~~
 
-The inspection set contains every state with zero distance error, zero heading error, and zero surge, sway, and yaw rate. The along-wall coordinate is free.
+The inspection set includes every along-wall position where both errors, the forward and sideways velocities **u** and **v**, and the yaw rate **r** are zero.
 
 ~~~math
 \mathcal E_{\mathrm{insp}}=\{X:e_d=0,\ \theta=0,\ u=v=r=0\}.
@@ -344,105 +303,59 @@ The inspection set contains every state with zero distance error, zero heading e
 
 ### 3. Lyapunov proof and controller structure
 
-I use a Lyapunov function **V** to track distance error <strong>e<sub>d</sub></strong>, distance rate <strong>ė<sub>d</sub></strong>, heading error **θ**, and yaw rate **r**. The gains <strong>k<sub>d</sub></strong> and <strong>k<sub>ψ</sub></strong> are positive. The positive weight **w** sets how much the angular terms count relative to the distance terms.
+The controller sets two accelerations. It uses forward force to correct the distance error and yaw moment to correct the heading error. With the nominal commands applied, the errors obey these equations. [Force and moment commands](#2-how-the-lyapunov-function-determines-the-control-law)
+
+~~~math
+\ddot e_d=\mu_d=-k_d e_d-c_d\dot e_d,\qquad
+\dot\theta=r,\qquad
+\dot r=\mu_\psi=-k_\psi\sin\theta-c_\psi r.
+~~~
+
+I use a Lyapunov function **V** that is positive for any nonzero combination of the two errors and their rates near the desired heading.
 
 ~~~math
 V=\tfrac12 k_d e_d^2+\tfrac12\dot e_d^2+
 w\left[k_\psi(1-\cos\theta)+\tfrac12 r^2\right].
 ~~~
 
-Near the desired heading, **1 − cos θ** is positive for every nonzero heading error. This makes **V** positive definite in the four variables. Using the fixed wall heading, I differentiate **V** and group the terms by distance rate and yaw rate.
+Substituting the error equations into its time derivative cancels the restoring terms. Only damping remains.
 
 ~~~math
 \begin{aligned}
-\dot\theta&=r,\\
-\dot V
-&=k_de_d\dot e_d+\dot e_d\ddot e_d+
-w k_\psi\sin\theta\,r+w r\dot r\\
-&=\dot e_d(k_d e_d+\ddot e_d)+w r(k_\psi\sin\theta+\dot r).
+\dot V&=\dot e_d(k_de_d+\ddot e_d)+w r(k_\psi\sin\theta+\dot r)\\
+&=-c_d\dot e_d^2-wc_\psi r^2\le 0.
 \end{aligned}
 ~~~
 
-I choose a restoring term and a positive damping gain for each output. The target distance acceleration <strong>μ<sub>d</sub></strong> and target yaw acceleration <strong>μ<sub>ψ</sub></strong> leave only damping in the two brackets of **V̇**.
+LaSalle’s invariance principle gives convergence of the two errors and their rates. To see this, take a small closed sublevel set of **V** around the target in these four coordinates. Trajectories stay inside because **V** cannot increase. To stay where **V̇ = 0**, both rates and then both accelerations must remain zero. [\[2\]](references.md#ref-2)
 
 ~~~math
-\mu_d=-k_de_d-c_d\dot e_d,\qquad
-\mu_\psi=-k_\psi\sin\theta-c_\psi r,\qquad c_d,c_\psi>0.
+\begin{aligned}
+\dot V=0 &\ \Longrightarrow\ \dot e_d=r=0,\\
+\ddot e_d=0 &\ \Longrightarrow\ -k_d e_d=0 \ \Longrightarrow\ e_d=0,\\
+\dot r=0 &\ \Longrightarrow\ -k_\psi\sin\theta=0
+\ \Longrightarrow\ \theta=0 \quad (|\theta|<\pi/2).
+\end{aligned}
 ~~~
 
-To find the required thrust, I first project the body velocity onto the wall normal. Moving toward the wall reduces the gap. Differentiating this projection with the target distance and wall heading fixed gives the distance acceleration.
+<strong id="sway-and-transverse-stability">The sideways speed also decays.</strong> The gap rate is the projection of body velocity onto the wall normal, with a minus sign because motion toward the wall reduces the gap. When both errors and both rates vanish, the forward speed and yaw rate are zero. The boat can still slide along the wall, but drag slows that motion.
 
 ~~~math
 \begin{aligned}
 \dot e_d&=-u\cos\theta+v\sin\theta,\\
-\ddot e_d&=-\dot u\cos\theta+\dot v\sin\theta+
-(u\sin\theta+v\cos\theta)r.
+\dot v&=-\frac{d_v}{m_v}v,\qquad
+v(t)=v(0)e^{-(d_v/m_v)t},\qquad d_v/m_v=0.5\,\mathrm{s}^{-1}.
 \end{aligned}
 ~~~
 
-With zero thrust, the model gives the surge, sway, and yaw accelerations <strong>a<sub>u</sub></strong>, <strong>a<sub>v</sub></strong>, and <strong>a<sub>r</sub></strong>. These include drag and coupling between the three motions.
+For nearby trajectories, I solve the gap-rate equation for forward velocity and substitute it into the sway equation.
 
 ~~~math
-a_u=\frac{m_vvr-d_u u}{m_u},\qquad
-a_v=\frac{-m_u ur-d_v v}{m_v},\qquad
-a_r=\frac{(m_u-m_v)uv-d_r r}{I_z}.
+u=\frac{v\sin\theta-\dot e_d}{\cos\theta},\qquad
+\dot v=-\frac{d_v}{m_v}v-\frac{m_u}{m_v}r\,\frac{v\sin\theta-\dot e_d}{\cos\theta}.
 ~~~
 
-I collect the distance acceleration at zero thrust in <strong>a<sub>d</sub></strong>. On the wall-facing branch <strong>|θ| &lt; π/2</strong>, the forward force has a component along the wall normal. I solve for that force and the yaw moment by setting both output accelerations to their targets. The superscript **c** marks a command.
-
-~~~math
-\begin{aligned}
-a_d&=-a_u\cos\theta+a_v\sin\theta+(u\sin\theta+v\cos\theta)r,\\
-\ddot e_d&=a_d-\frac{\cos\theta}{m_u}F_x,\qquad
-\dot r=a_r+\frac{M_z}{I_z},\\
-\ddot e_d=\mu_d&\quad\Longrightarrow\quad
-F_x^c=\frac{m_u}{\cos\theta}(a_d-\mu_d),\\
-\dot r=\mu_\psi&\quad\Longrightarrow\quad M_z^c=I_z(\mu_\psi-a_r).
-\end{aligned}
-~~~
-
-If both motors deliver these commands, the restoring terms cancel in **V̇**. The remaining terms are minus a positive gain times each squared rate, so **V** can only decrease or stay constant.
-
-~~~math
-\begin{aligned}
-\dot V
-&=\dot e_d(k_de_d-k_de_d-c_d\dot e_d)
-+w r(k_\psi\sin\theta-k_\psi\sin\theta-c_\psi r)\\
-&=-c_d\dot e_d^2-wc_\psi r^2\le0.
-\end{aligned}
-~~~
-
-**LaSalle’s invariance principle** asks which motions can stay in the set where **V̇ = 0**. Both rates can be zero at one instant while the boat still has a distance or heading error. To keep the rates at zero, both accelerations must also be zero. [\[2\]](references.md#ref-2)
-
-~~~math
-\begin{aligned}
-\dot V=0&\ \Longrightarrow\ \dot e_d=r=0,\\
-\ddot e_d=0&\ \Longrightarrow\ -k_de_d=0\ \Longrightarrow\ e_d=0,\\
-\dot r=0&\ \Longrightarrow\ -k_\psi\sin\theta=0
-\ \Longrightarrow\ \theta=0\quad (|\theta|<\pi/2).
-\end{aligned}
-~~~
-
-On the wall-facing branch, only zero distance and heading errors can keep both rates at zero. In a sufficiently small compact, invariant sublevel set of **V**, the origin is therefore the largest invariant subset of **V̇ = 0** in the four output coordinates. LaSalle’s principle gives convergence of all four.
-
-<strong id="sway-and-transverse-stability">The sideways speed also decays.</strong> Holding the gap still allows the boat to slide along the wall. I measure the along-wall coordinate <strong>s<sub>∥</sub></strong> toward starboard when the bow faces the wall. Once both errors and their rates are zero, the kinematics give **u = r = 0**. The sway equation then gives the sideways velocity **v** and the speed along the wall.
-
-~~~math
-\dot v=-\frac{d_v}{m_v}v,\qquad v(t)=v(0)e^{-d_vt/m_v},\qquad
-\dot s_\parallel=u\sin\theta+v\cos\theta=v.
-~~~
-
-To check nearby trajectories, I solve the distance-rate equation for surge velocity **u** and substitute it into the sway equation.
-
-~~~math
-\begin{aligned}
-u&=\frac{v\sin\theta-\dot e_d}{\cos\theta},\\
-\dot v&=-\frac{d_v}{m_v}v
--\frac{m_u}{m_v}r\,\frac{v\sin\theta-\dot e_d}{\cos\theta}.
-\end{aligned}
-~~~
-
-The coupling term in the sway equation is a product of small quantities, so it drops out at first order about rest. Linearizing the distance, heading, and sway equations gives the five poles that govern motion toward the inspection set.
+**The linearization establishes exponential convergence.** The last term in the sway equation is second order near rest. Linearizing in the five deviations from the inspection set gives the characteristic polynomial
 
 ~~~math
 \chi_\perp(\lambda)=
@@ -451,83 +364,58 @@ The coupling term in the sway equation is a product of small quantities, so it d
 (\lambda+d_v/m_v).
 ~~~
 
-Each quadratic has positive damping and stiffness, so its two roots have negative real parts. The remaining pole is the negative sway damping rate. All five deviations from the inspection set therefore decay exponentially for sufficiently small initial errors in this smooth model. The along-wall speed also decays fast enough to have a finite integral, so the boat comes to rest at a finite position along the wall.
+Both quadratic factors have roots with negative real parts, and the sway pole is negative. The five deviations in this smooth system therefore decay exponentially near the set. The expression for **u** gives the same decay for forward velocity. The along-wall speed <strong>ṡ<sub>∥</sub></strong> then has a finite integral, so the boat approaches a finite position along the wall.
+
+~~~math
+\dot s_\parallel=u\sin\theta+v\cos\theta.
+~~~
 
 ### 4. Scope, conditions, and robustness
 
-The proof assumes a continuous-time model, still water, no external forces, and accurate state feedback. Both motors must stay below their 10 N thrust limit in either direction.
-
-For any fixed positive target distance, the local proof uses small initial errors and the two strict thrust bounds below. The allocator clips each request at ±10 N. [BlueBoat thrust allocator](assets/blueboat-source/blueboat_allocator.hpp.txt)
-
-~~~math
-\left|\tfrac12(F_x^c+M_z^c/\ell)\right|<10\,\mathrm N,\qquad
-\left|\tfrac12(F_x^c-M_z^c/\ell)\right|<10\,\mathrm N.
-~~~
-
-With nominal thrust delivery, the following bound on initial **V** keeps the boat’s reference point on the water side of the wall and its bow within 90° of the desired heading.
+One sufficient bound keeps the boat’s reference point on the water side of the wall and the bow within 90° of the wall normal during the nominal maneuver.
 
 ~~~math
 |\theta(0)|<\pi/2,\qquad
-V(0)<\min\left\{\tfrac12 k_d d_\star^2,\; w k_\psi\right\}.
+V(0)<\min\left\{\tfrac12 k_d d_\star^2,\;w k_\psi\right\}.
 ~~~
 
-At the wall (**d = 0**), the distance term alone reaches the first energy threshold. At **|θ| = π/2**, the heading term alone reaches the second. Starting below both is sufficient because **V** cannot increase. I still have to check the motor limits and the clearance of the physical hull separately.
+At the wall, the distance term in **V** reaches the first threshold. At a 90° heading error, the heading term reaches the second. Since **V** cannot increase, neither threshold can be reached from below. Motor feasibility and physical hull clearance need separate checks.
 
-<strong id="partial-thrust-loss">How does a weak motor change stability?</strong> I use <strong>γ<sub>i</sub></strong> for the fraction of motor **i**’s requested thrust that it delivers within the thrust limits. The healthy motor has gain one. For a smooth actuator that delivers zero thrust at zero command, the local gain is the slope of delivered thrust versus requested thrust at zero. The trials reduced modeled shaft power on one side at a time. The allocator converted each power fraction to a thrust fraction before applying it. [Power-to-thrust model](results-and-comparison.md#experiment-setup)
+<strong id="partial-thrust-loss">A weakened motor still gives local exponential stability under additional assumptions.</strong> At fault onset the boat must be sufficiently close to the inspection set, with each thrust request still feasible throughout the maneuver. One motor remains healthy. The weakened motor delivers a fixed fraction of its requested thrust, greater than zero and at most one, with zero thrust at zero command. For a smooth actuator the corresponding local gain is its thrust slope at zero. The experiments specify remaining shaft power and convert it to a delivered-thrust fraction before applying the fault. [Power-to-thrust model](results-and-comparison.md#experiment-setup)
 
-For the proof, I use the profile’s common surge and yaw decay rate **δ** to place both nominal output poles in each channel at **−δ**. Matching the coefficients gives the design gains below. The scored runs used calibrated gains. [Scored gain selection](results-and-comparison.md#experiment-setup)
+This calculation uses the BlueBoat profile’s common surge and yaw decay rate **δ** and matches stiffness and damping across the two channels. In the linearization at rest, **q** holds the distance and heading errors. The matrix **G** maps port and starboard thrust to output acceleration. The diagonal entries of **Γ** are the two delivered-thrust fractions. [BlueBoat dynamics profile](assets/blueboat-source/blueboat.json.txt)
 
 ~~~math
 \begin{aligned}
-\lambda^2+c\lambda+k&=(\lambda+\delta)^2
-=\lambda^2+2\delta\lambda+\delta^2,\\
-k_d=k_\psi=k&=\delta^2=0.25\,\mathrm{s}^{-2},\\
-c_d=c_\psi=c&=2\delta=1.0\,\mathrm{s}^{-1}.
-\end{aligned}
-~~~
-
-I linearize at rest, where both motor commands are within their limits. The vector **q** holds the distance and heading errors. The vectors <strong>t<sup>c</sup></strong> and <strong>t<sup>a</sup></strong> hold commanded and applied thrust in port, starboard order. The matrix **G** maps thrust to output acceleration, and **Γ** applies the individual motor gains.
-
-~~~math
-\begin{aligned}
+\delta&=d_u/m_u=d_r/I_z=0.5\,\mathrm{s}^{-1},\qquad
+k_d=k_\psi=k,\quad c_d=c_\psi=c,\\
 q&=(e_d,\theta)^\top,\qquad \dot q=(-u,r)^\top,\\
-\ddot q&=-\delta\dot q+G t^a,\qquad
-G=\begin{bmatrix}-1/m_u&-1/m_u\\ \ell/I_z&-\ell/I_z\end{bmatrix},\\
-t^a&=\Gamma t^c,\qquad \Gamma=\operatorname{diag}(\gamma_P,\gamma_S).
+G&=\begin{bmatrix}-1/m_u&-1/m_u\\ \ell/I_z&-\ell/I_z\end{bmatrix},\qquad
+\Gamma=\operatorname{diag}(\gamma_P,\gamma_S),\\
+\ddot q&=-\delta\dot q+G t^a,\qquad t^a=\Gamma t^c.
 \end{aligned}
 ~~~
 
-The nominal controller requests the acceleration **−kq − c q̇**. I set it equal to the acceleration of the healthy linearized plant and solve for the commanded thrust.
+The controller requests thrust <strong>t<sup>c</sup></strong> using the healthy model. Substituting the thrust actually delivered, <strong>t<sup>a</sup></strong>, and changing coordinates to **z** gives one equation per motor.
 
 ~~~math
--\delta\dot q+G t^c=-kq-c\dot q
-\quad\Longrightarrow\quad
-G t^c=-kq-(c-\delta)\dot q.
+G t^c=-kq-(c-\delta)\dot q,\qquad z=G^{-1}q,\qquad
+\ddot z=-\delta\dot z-\Gamma[kz+(c-\delta)\dot z].
 ~~~
 
-The nonzero thruster spacing makes **G** invertible. In motor coordinates **z**, each equation contains only its own motor’s thrust gain. This lets me find the effect of weakening one side.
-
-~~~math
-\begin{aligned}
-z&=G^{-1}q,\qquad t^c=-kz-(c-\delta)\dot z,\\
-\ddot z&=-\delta\dot z+\Gamma t^c
-=-\delta\dot z-\Gamma[kz+(c-\delta)\dot z].
-\end{aligned}
-~~~
-
-With the proof gains, the characteristic polynomial for motor **i** factors into two terms. One pole stays fixed and the other scales with the delivered-thrust gain.
+For each motor, the characteristic polynomial has positive damping and stiffness for every allowed thrust fraction. With the original design gains it factors exactly.
 
 ~~~math
 \begin{aligned}
-0&=\lambda^2+[\delta+\gamma_i(c-\delta)]\lambda+\gamma_i k\\
-&=\lambda^2+\delta(1+\gamma_i)\lambda+\gamma_i\delta^2\\
-&=(\lambda+\delta)(\lambda+\gamma_i\delta).
+p_i(\lambda)&=\lambda^2+[\delta(1-\gamma_i)+\gamma_i c]\lambda+\gamma_i k,\qquad 0<\gamma_i\le 1,\\
+k&=\delta^2=0.25\,\mathrm{s}^{-2},\qquad c=2\delta=1.0\,\mathrm{s}^{-1},\\
+p_i(\lambda)&=(\lambda+\delta)(\lambda+\gamma_i\delta)\qquad\text{(design gains)}.
 \end{aligned}
 ~~~
 
-For a constant <strong>0 &lt; γ<sub>i</sub> ≤ 1</strong>, the poles **−δ** and <strong>−γ<sub>i</sub>δ</strong> are both negative. Together with the decaying sway mode, they give local exponential convergence if the boat is close enough to the inspection set when the fault begins. As the motor weakens, the second pole moves toward zero. At complete thrust loss it reaches zero. The proof requires feasible thrust, zero persistent external load, and a known local thrust response to the motor power setting.
+For the design gains, one pole stays at **−δ** and the other moves toward zero as the motor weakens. The calibrated gains used in the scored runs also give both poles negative real parts. The sway pole stays negative in either case. At complete thrust loss one pole reaches zero, so this proof gives no exponential guarantee. [Scored gain selection](results-and-comparison.md#experiment-setup)
 
-**The PD controller can stop with a small gap error.** At or inside its 0.1 m stationary-waypoint radius, it requests zero forward speed and the final heading. A boat already at rest there, with that heading, can stay at its current gap. I report the final distance error separately so this shows up in the comparison. [PD waypoint logic](assets/blueboat-source/blueboat.py.txt)
+**The PD baseline can stop with a gap error.** Inside its 0.1 m stationary-waypoint radius, including the boundary, it requests zero forward speed and the final heading. A boat already at rest there facing the wall can stay at that gap. [PD waypoint logic](assets/blueboat-source/blueboat.py.txt)
 
 ## Controller Design
 
