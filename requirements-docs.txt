@@ -1,1 +1,2 @@
 mkdocs==1.6.1
+markdown-katex==202406.1035

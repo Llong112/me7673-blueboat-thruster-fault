@@ -4,6 +4,10 @@ theme:
   name: null
   custom_dir: docs-theme
 plugins: []
+markdown_extensions:
+  - markdown_katex:
+      format: mathml
+      insert_fonts_css: false
 watch:
   - docs-theme
 nav:

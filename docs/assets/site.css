@@ -51,6 +51,15 @@ a { color: var(--purple); text-underline-offset: .2em; }
 #project-nav .section-list a { padding-block: .2rem; }
 main { min-width: 0; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6.5rem); }
 article { max-width: 47rem; }
+#theory-and-methods ~ table { width: 100%; border-collapse: collapse; }
+#theory-and-methods ~ table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
+#theory-and-methods ~ table th { background: var(--wash); }
+#theory-and-methods ~ table td:last-child { white-space: nowrap; }
+.katex:has(> math[display="block"]) { display: block; container-type: inline-size; overflow-x: auto; padding-block: .75rem; }
+.katex > math[display="block"] { width: max-content; margin-inline: auto; }
+@container (max-width: 21rem) {
+  .katex math mspace[width="2em"] { width: .125em; }
+}
 h1, h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; line-height: 1.15; text-wrap: balance; }
 h1 { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); font-size: clamp(2.3rem, 4.1vw, 3.75rem); letter-spacing: -.038em; }
 h2 { font-size: clamp(1.65rem, 2.4vw, 2rem); margin: 2.25rem 0 .75rem; scroll-margin-top: 2rem; }
