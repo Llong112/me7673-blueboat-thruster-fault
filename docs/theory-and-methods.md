@@ -46,7 +46,7 @@ The heading **ψ** lets us convert surge and sway into north and east velocities
 
 ### Planar equations of motion
 
-Fossen’s planar equation balances the horizontal forces and the yaw moment. Gravity and buoyancy act vertically and contribute no restoring term in this plane.
+Gravity and buoyancy act vertically and contribute no restoring term in this plane. The horizontal forces and yaw moment balance according to Fossen’s planar marine craft equation [\[1\]](references.md#ref-1).
 
 ~~~math
 M\dot{\nu} + C(\nu)\nu + D\nu = \tau,
@@ -135,6 +135,8 @@ The forward force and yaw moment produced by the two thrusters enter Fossen’s 
 - The damping matrix **D** is diagonal. Drag is linear in surge velocity, sway velocity, and yaw rate. The active profile sets the quadratic drag coefficients to zero.
 
 **Model parameters**
+
+The provisional numerical coefficients below come from the BlueBoat simulation profile. [Profile values used in the scored runs](assets/blueboat-results/manifest.json)
 
 | Symbol | Physical meaning | Simulation value | Unit |
 |---|---|---:|---|
@@ -406,7 +408,7 @@ When the motors deliver the requested force and moment, substituting their accel
 \end{aligned}
 ~~~
 
-**LaSalle’s invariance step.** The derivative is negative semidefinite. It can vanish at an instant with a nonzero distance or heading error. Staying in the zero-derivative set requires both rates and their derivatives to remain zero.
+**LaSalle’s invariance principle** [\[2\]](references.md#ref-2) applies because the derivative is negative semidefinite on the invariant neighborhood considered below. The derivative can vanish at an instant with a nonzero distance or heading error. Staying in the zero-derivative set requires both rates and their derivatives to remain zero.
 
 ~~~math
 \begin{aligned}
@@ -525,7 +527,7 @@ For a fixed <strong>0 &lt; γ<sub>i</sub> ≤ 1</strong>, the poles are **−δ*
 
 ### 1. Controller structure and choice of outputs
 
-The controller regulates two quantities: the boat’s perpendicular distance from the wall and the heading of its bow. Forward thrust changes the approach speed, and the difference between port and starboard thrust produces the turning moment. The desired stopping distance is fixed during each run and can change between runs.
+The controller uses input–output feedback linearization [\[2\]](references.md#ref-2) to regulate the boat’s perpendicular distance from the wall and the heading of its bow. Forward thrust changes the approach speed, and the difference between port and starboard thrust produces the turning moment. The desired stopping distance is fixed during each run and can change between runs.
 
 Start with the measured north–east position **p**, heading **ψ**, surge velocity **u**, sway velocity **v**, and yaw rate **r**. Choose a point <strong>p<sub>w</sub></strong> on the wall. The unit normal **n** points from the water toward the wall, and its heading <strong>ψ<sub>f</sub></strong> is measured clockwise from north. Project the displacement to the wall onto this normal to get the perpendicular distance **d**:
 

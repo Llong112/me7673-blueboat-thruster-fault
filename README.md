@@ -1,5 +1,7 @@
 # CORAL — BlueBoat Wall Inspection With a Weakened Thruster
 
+[References](docs/references.md)
+
 ## Goal
 
 **When one BlueBoat thruster loses effectiveness, how does the choice of controller affect inspection accuracy, recovery time, and required thrust?**
