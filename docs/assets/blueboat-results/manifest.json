@@ -1,0 +1,3442 @@
+{
+  "settings": {
+    "targets_m": [
+      1,
+      2,
+      3
+    ],
+    "initial_distance_m": 5,
+    "initial_heading_deg": 10,
+    "initial_along_m": 0,
+    "initial_body_velocity": [
+      0,
+      0,
+      0
+    ],
+    "wall_north_m": 0,
+    "wall_east_m": 0,
+    "wall_heading_deg": 0,
+    "hz": 150,
+    "duration_s": 30,
+    "fault_onset_s": 1,
+    "power_exponent": 0.6666666666666666,
+    "conditions": {
+      "healthy": [
+        1,
+        1
+      ],
+      "port75": [
+        0.75,
+        1
+      ],
+      "port50": [
+        0.5,
+        1
+      ],
+      "starboard75": [
+        1,
+        0.75
+      ],
+      "starboard50": [
+        1,
+        0.5
+      ]
+    },
+    "calibration_scales": [
+      1,
+      0.85,
+      1.15
+    ],
+    "calibration_cases": [
+      {
+        "initial_distance_m": 4.5,
+        "initial_heading_deg": -6,
+        "target_m": 1.5
+      },
+      {
+        "initial_distance_m": 5.5,
+        "initial_heading_deg": 12,
+        "target_m": 2.5
+      }
+    ]
+  },
+  "versions": {
+    "plant_path": "/home/lance/ros_ws/install/ros2_control_blue_reach_5/lib/libBlueBoat_xnext.so",
+    "profile_path": "/home/lance/ros_ws/install/simlab/share/simlab/dynamics_profiles/blueboat.json",
+    "casadi": "3.8.1",
+    "numpy": "1.26.4",
+    "python": "3.12.3",
+    "architecture": "x86_64",
+    "machine": "ZEPHYRUS",
+    "plant_sha256": "13571c9631714f031dc22827cdefc12b2f0f7dcbd09736cee6cf431632f649b5",
+    "allocator_sha256": "b881caf43314c9b62539b5b2596d37108d407643e55d6ef7c810303baff67da6",
+    "profile_sha256": "6a76c6548809018b5767d87e73ecdaa65e623ae71549c2ec98abd8341b149d1d",
+    "controllers_sha256": "92fba415d332d0db0604dbfcc7ed6cb9153927bbf0189246a992ddc21d97426f",
+    "runner_sha256": "82e446c2c4febbd958cb27e9a564c8341703421d82976c5c9142a6fa1602781d",
+    "config_sha256": "d6978db4363f91891c31d0a860be8f6b50d5fcc3a01fecf0c0e5ba39d7d20690"
+  },
+  "vehicle": {
+    "m_x_du": 20.0,
+    "m_y_dv": 30.0,
+    "m_z_dw": 0.0,
+    "mz_g_x_dq": 0.0,
+    "mz_g_y_dp": 0.0,
+    "mz_g_k_dv": 0.0,
+    "mz_g_m_du": 0.0,
+    "i_x_k_dp": 0.0,
+    "i_y_m_dq": 0.0,
+    "i_z_n_dr": 4.0,
+    "weight": 0.0,
+    "buoyancy": 0.0,
+    "x_g_weight_minus_x_b_buoyancy": 0.0,
+    "y_g_weight_minus_y_b_buoyancy": 0.0,
+    "z_g_weight_minus_z_b_buoyancy": 0.0,
+    "x_u": -10.0,
+    "y_v": -15.0,
+    "z_w": 0.0,
+    "k_p": 0.0,
+    "m_q": 0.0,
+    "n_r": -2.0,
+    "x_uu": 0.0,
+    "y_vv": 0.0,
+    "z_ww": 0.0,
+    "k_pp": 0.0,
+    "m_qq": 0.0,
+    "n_rr": 0.0,
+    "current_velocity": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thrust_configuration_matrix": [
+      [
+        1.0,
+        1.0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.295,
+        -0.295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "log_fields": [
+    "t",
+    "x",
+    "y",
+    "psi",
+    "u",
+    "v",
+    "r",
+    "distance",
+    "ed",
+    "theta",
+    "fx_cmd",
+    "mz_cmd",
+    "req_p",
+    "req_s",
+    "lim_p",
+    "lim_s",
+    "del_p",
+    "del_s",
+    "rho_p",
+    "rho_s",
+    "gamma_p",
+    "gamma_s",
+    "fx",
+    "mz",
+    "clip_p",
+    "clip_s",
+    "fallback",
+    "update_us"
+  ],
+  "calibration_rule": "maximize sustained stops, minimize mean requested N\u00b2\u00b7s, then nearest baseline scale",
+  "upstream": {
+    "uvms-simulator": "5a70a33e49f7e342523591385f95a5394f35442a",
+    "uvms-simlab": "fa66d0c59564528aafda4bed54fdf2097a760276"
+  },
+  "power_model": "modeled shaft power remaining; signed limited thrust times rho^exponent",
+  "feedback": "direct simulated state; still water, zero external load, no added noise",
+  "calibration": [
+    {
+      "run": "PD_scale1_cal0",
+      "controller": "PD",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.5,
+        "speed_gain": 20,
+        "heading_gain": 4,
+        "yaw_damping": 2,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 1,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale1_cal0.npz"
+    },
+    {
+      "run": "PD_scale1_cal1",
+      "controller": "PD",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.5,
+        "speed_gain": 20,
+        "heading_gain": 4,
+        "yaw_damping": 2,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 1,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale1_cal1.npz"
+    },
+    {
+      "run": "PD_scale0.85_cal0",
+      "controller": "PD",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale0.85_cal0.npz"
+    },
+    {
+      "run": "PD_scale0.85_cal1",
+      "controller": "PD",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale0.85_cal1.npz"
+    },
+    {
+      "run": "PD_scale1.15_cal0",
+      "controller": "PD",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.575,
+        "speed_gain": 23.0,
+        "heading_gain": 5.289999999999999,
+        "yaw_damping": 2.3,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 1.15,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale1.15_cal0.npz"
+    },
+    {
+      "run": "PD_scale1.15_cal1",
+      "controller": "PD",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.575,
+        "speed_gain": 23.0,
+        "heading_gain": 5.289999999999999,
+        "yaw_damping": 2.3,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 1.15,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/PD_scale1.15_cal1.npz"
+    },
+    {
+      "run": "IOFL_scale1_cal0",
+      "controller": "IOFL",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.25,
+        "kpsi": 0.25,
+        "cd": 1,
+        "cpsi": 1
+      },
+      "scale": 1,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale1_cal0.npz"
+    },
+    {
+      "run": "IOFL_scale1_cal1",
+      "controller": "IOFL",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.25,
+        "kpsi": 0.25,
+        "cd": 1,
+        "cpsi": 1
+      },
+      "scale": 1,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale1_cal1.npz"
+    },
+    {
+      "run": "IOFL_scale0.85_cal0",
+      "controller": "IOFL",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale0.85_cal0.npz"
+    },
+    {
+      "run": "IOFL_scale0.85_cal1",
+      "controller": "IOFL",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale0.85_cal1.npz"
+    },
+    {
+      "run": "IOFL_scale1.15_cal0",
+      "controller": "IOFL",
+      "target_m": 1.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.33062499999999995,
+        "kpsi": 0.33062499999999995,
+        "cd": 1.15,
+        "cpsi": 1.15
+      },
+      "scale": 1.15,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 4.5,
+      "initial_heading_deg": -6,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale1.15_cal0.npz"
+    },
+    {
+      "run": "IOFL_scale1.15_cal1",
+      "controller": "IOFL",
+      "target_m": 2.5,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.33062499999999995,
+        "kpsi": 0.33062499999999995,
+        "cd": 1.15,
+        "cpsi": 1.15
+      },
+      "scale": 1.15,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5.5,
+      "initial_heading_deg": 12,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "calibration/IOFL_scale1.15_cal1.npz"
+    }
+  ],
+  "diagnostics": [
+    {
+      "run": "PD_mirrored",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "starboard50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": -10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "diagnostics/PD_mirrored.npz"
+    },
+    {
+      "run": "IOFL_mirrored",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "starboard50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": -10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "diagnostics/IOFL_mirrored.npz"
+    },
+    {
+      "run": "unit_gap_sign",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.25,
+        "kpsi": 0.25,
+        "cd": 1.0,
+        "cpsi": 1.0
+      },
+      "scale": 1.0,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 3.0,
+      "initial_heading_deg": 0.0,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "diagnostics/unit_gap_sign.npz"
+    },
+    {
+      "run": "inversion_guard",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.25,
+        "kpsi": 0.25,
+        "cd": 1.0,
+        "cpsi": 1.0
+      },
+      "scale": 1.0,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 90.0,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0,
+        "outside the wall-facing inversion region": 1
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "diagnostics/inversion_guard.npz"
+    }
+  ],
+  "scored": [
+    {
+      "run": "PD_1m_healthy",
+      "controller": "PD",
+      "target_m": 1,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_1m_healthy.npz"
+    },
+    {
+      "run": "IOFL_1m_healthy",
+      "controller": "IOFL",
+      "target_m": 1,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_1m_healthy.npz"
+    },
+    {
+      "run": "IOFL_1m_port75",
+      "controller": "IOFL",
+      "target_m": 1,
+      "condition": "port75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_1m_port75.npz"
+    },
+    {
+      "run": "PD_1m_port75",
+      "controller": "PD",
+      "target_m": 1,
+      "condition": "port75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_1m_port75.npz"
+    },
+    {
+      "run": "PD_1m_port50",
+      "controller": "PD",
+      "target_m": 1,
+      "condition": "port50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_1m_port50.npz"
+    },
+    {
+      "run": "IOFL_1m_port50",
+      "controller": "IOFL",
+      "target_m": 1,
+      "condition": "port50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_1m_port50.npz"
+    },
+    {
+      "run": "IOFL_1m_starboard75",
+      "controller": "IOFL",
+      "target_m": 1,
+      "condition": "starboard75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_1m_starboard75.npz"
+    },
+    {
+      "run": "PD_1m_starboard75",
+      "controller": "PD",
+      "target_m": 1,
+      "condition": "starboard75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_1m_starboard75.npz"
+    },
+    {
+      "run": "PD_1m_starboard50",
+      "controller": "PD",
+      "target_m": 1,
+      "condition": "starboard50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_1m_starboard50.npz"
+    },
+    {
+      "run": "IOFL_1m_starboard50",
+      "controller": "IOFL",
+      "target_m": 1,
+      "condition": "starboard50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_1m_starboard50.npz"
+    },
+    {
+      "run": "IOFL_2m_healthy",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_2m_healthy.npz"
+    },
+    {
+      "run": "PD_2m_healthy",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_2m_healthy.npz"
+    },
+    {
+      "run": "PD_2m_port75",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "port75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_2m_port75.npz"
+    },
+    {
+      "run": "IOFL_2m_port75",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "port75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_2m_port75.npz"
+    },
+    {
+      "run": "IOFL_2m_port50",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "port50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_2m_port50.npz"
+    },
+    {
+      "run": "PD_2m_port50",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "port50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_2m_port50.npz"
+    },
+    {
+      "run": "PD_2m_starboard75",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "starboard75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_2m_starboard75.npz"
+    },
+    {
+      "run": "IOFL_2m_starboard75",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "starboard75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_2m_starboard75.npz"
+    },
+    {
+      "run": "IOFL_2m_starboard50",
+      "controller": "IOFL",
+      "target_m": 2,
+      "condition": "starboard50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_2m_starboard50.npz"
+    },
+    {
+      "run": "PD_2m_starboard50",
+      "controller": "PD",
+      "target_m": 2,
+      "condition": "starboard50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_2m_starboard50.npz"
+    },
+    {
+      "run": "PD_3m_healthy",
+      "controller": "PD",
+      "target_m": 3,
+      "condition": "healthy",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_3m_healthy.npz"
+    },
+    {
+      "run": "IOFL_3m_healthy",
+      "controller": "IOFL",
+      "target_m": 3,
+      "condition": "healthy",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_3m_healthy.npz"
+    },
+    {
+      "run": "IOFL_3m_port75",
+      "controller": "IOFL",
+      "target_m": 3,
+      "condition": "port75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_3m_port75.npz"
+    },
+    {
+      "run": "PD_3m_port75",
+      "controller": "PD",
+      "target_m": 3,
+      "condition": "port75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.75,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_3m_port75.npz"
+    },
+    {
+      "run": "PD_3m_port50",
+      "controller": "PD",
+      "target_m": 3,
+      "condition": "port50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_3m_port50.npz"
+    },
+    {
+      "run": "IOFL_3m_port50",
+      "controller": "IOFL",
+      "target_m": 3,
+      "condition": "port50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        0.5,
+        1
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_3m_port50.npz"
+    },
+    {
+      "run": "IOFL_3m_starboard75",
+      "controller": "IOFL",
+      "target_m": 3,
+      "condition": "starboard75",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_3m_starboard75.npz"
+    },
+    {
+      "run": "PD_3m_starboard75",
+      "controller": "PD",
+      "target_m": 3,
+      "condition": "starboard75",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.75
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_3m_starboard75.npz"
+    },
+    {
+      "run": "PD_3m_starboard50",
+      "controller": "PD",
+      "target_m": 3,
+      "condition": "starboard50",
+      "gains": {
+        "position_gain": 0.425,
+        "speed_gain": 17.0,
+        "heading_gain": 2.8899999999999997,
+        "yaw_damping": 1.7,
+        "max_speed": 0.4,
+        "max_force": 20.0,
+        "max_yaw_moment": 5.9,
+        "position_tolerance": 0.1
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/PD_3m_starboard50.npz"
+    },
+    {
+      "run": "IOFL_3m_starboard50",
+      "controller": "IOFL",
+      "target_m": 3,
+      "condition": "starboard50",
+      "gains": {
+        "kd": 0.18062499999999998,
+        "kpsi": 0.18062499999999998,
+        "cd": 0.85,
+        "cpsi": 0.85
+      },
+      "scale": 0.85,
+      "power_after_onset": [
+        1,
+        0.5
+      ],
+      "fault_onset_s": 1,
+      "initial_distance_m": 5,
+      "initial_heading_deg": 10,
+      "initial_along_m": 0,
+      "waypoint_ned": [
+        -3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_velocity": [
+        0,
+        0,
+        0
+      ],
+      "fallback_codes": {
+        "": 0
+      },
+      "fields": [
+        "t",
+        "x",
+        "y",
+        "psi",
+        "u",
+        "v",
+        "r",
+        "distance",
+        "ed",
+        "theta",
+        "fx_cmd",
+        "mz_cmd",
+        "req_p",
+        "req_s",
+        "lim_p",
+        "lim_s",
+        "del_p",
+        "del_s",
+        "rho_p",
+        "rho_s",
+        "gamma_p",
+        "gamma_s",
+        "fx",
+        "mz",
+        "clip_p",
+        "clip_s",
+        "fallback",
+        "update_us"
+      ],
+      "log": "scored/IOFL_3m_starboard50.npz"
+    }
+  ],
+  "healthy_next_state_max_difference": 0.0,
+  "selected_scales": {
+    "PD": 0.85,
+    "IOFL": 0.85
+  }
+}

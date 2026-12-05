@@ -1,0 +1,13 @@
+{
+  "targets_m": [1, 2, 3],
+  "initial_distance_m": 5, "initial_heading_deg": 10, "initial_along_m": 0,
+  "initial_body_velocity": [0, 0, 0],
+  "wall_north_m": 0, "wall_east_m": 0, "wall_heading_deg": 0,
+  "hz": 150, "duration_s": 30, "fault_onset_s": 1,
+  "power_exponent": 0.6666666666666666,
+  "conditions": {"healthy": [1, 1], "port75": [0.75, 1], "port50": [0.5, 1],
+                 "starboard75": [1, 0.75], "starboard50": [1, 0.5]},
+  "calibration_scales": [1, 0.85, 1.15],
+  "calibration_cases": [{"initial_distance_m": 4.5, "initial_heading_deg": -6, "target_m": 1.5},
+                        {"initial_distance_m": 5.5, "initial_heading_deg": 12, "target_m": 2.5}]
+}

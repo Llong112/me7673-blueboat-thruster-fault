@@ -51,6 +51,15 @@ a { color: var(--purple); text-underline-offset: .2em; }
 #project-nav .section-list a { padding-block: .2rem; }
 main { min-width: 0; padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6.5rem); }
 article { max-width: 47rem; }
+#results-and-comparison ~ p img { display: block; width: 100%; height: auto; }
+#results-and-comparison ~ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#results-and-comparison ~ table :is(th, td) { padding: .4rem .5rem; text-align: right; border-bottom: 1px solid var(--rule); }
+#results-and-comparison ~ table :is(th, td):first-child { text-align: left; }
+#results-and-comparison ~ table th { background: var(--wash); }
+@media (max-width: 30rem) {
+  #results-and-comparison ~ table { font-size: .86rem; }
+  #results-and-comparison ~ table :is(th, td) { padding: .35rem .18rem; overflow-wrap: anywhere; }
+}
 #theory-and-methods ~ table { width: 100%; border-collapse: collapse; }
 #theory-and-methods ~ table :is(th, td) { padding: .5rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
 #theory-and-methods ~ table th { background: var(--wash); }
