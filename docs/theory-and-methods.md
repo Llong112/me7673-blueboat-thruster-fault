@@ -123,6 +123,105 @@ The first row shows that the thrusts add to drive the boat forward. The second s
 
 _For example, suppose both thrusters initially deliver equal forward thrust. If the starboard thruster loses thrust while the port thruster maintains its thrust, the total forward force decreases and the yaw moment becomes positive, turning the bow toward starboard. The boat can also develop sway velocity through the coupling in its equations of motion, even though neither thruster pushes sideways._
 
+### Deriving the equations of motion
+
+We now know the forward force and yaw moment produced by the two thrusters. Substituting these inputs into Fossen’s equation gives the rates of change of the BlueBoat’s surge velocity, sway velocity, and yaw rate.
+
+The inertia matrix **M** contains the effective surge and sway masses <strong>m<sub>u</sub></strong> and <strong>m<sub>v</sub></strong> and the effective yaw inertia <strong>I<sub>z</sub></strong>.
+
+~~~math
+M =
+\begin{bmatrix}
+m_u & 0 & 0 \\
+0 & m_v & 0 \\
+0 & 0 & I_z
+\end{bmatrix}
+=
+\begin{bmatrix}
+20 & 0 & 0 \\
+0 & 30 & 0 \\
+0 & 0 & 4
+\end{bmatrix}.
+~~~
+
+The simulator uses 20 kg in surge, 30 kg in sway, and 4 kg·m² in yaw. These effective values already include the modeled added inertia of the surrounding water.
+
+The Coriolis matrix **C** uses the surge and sway velocities **u** and **v** to couple translation and yaw.
+
+~~~math
+C(\nu) =
+\begin{bmatrix}
+0 & 0 & -m_v v \\
+0 & 0 & m_u u \\
+m_v v & -m_u u & 0
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 & 0 & -30v \\
+0 & 0 & 20u \\
+30v & -20u & 0
+\end{bmatrix}.
+~~~
+
+The diagonal entries <strong>d<sub>u</sub></strong>, <strong>d<sub>v</sub></strong>, and <strong>d<sub>r</sub></strong> of **D** represent linear damping in surge, sway, and yaw, respectively.
+
+~~~math
+D =
+\begin{bmatrix}
+d_u & 0 & 0 \\
+0 & d_v & 0 \\
+0 & 0 & d_r
+\end{bmatrix}
+=
+\begin{bmatrix}
+10 & 0 & 0 \\
+0 & 15 & 0 \\
+0 & 0 & 2
+\end{bmatrix}.
+~~~
+
+The simulator multiplies **u**, **v**, and **r** by −10, −15, and −2, respectively, and adds those drag forces and moment on the right. Moving them to the left gives the positive entries in **D**. The active profile sets all three quadratic drag coefficients to zero.
+
+Multiplying each matrix by its corresponding vector lets us read the equation one row at a time.
+
+~~~math
+\begin{bmatrix}
+m_u\dot{u} \\
+m_v\dot{v} \\
+I_z\dot{r}
+\end{bmatrix}
++
+\begin{bmatrix}
+-m_v v r \\
+m_u u r \\
+(m_v-m_u)uv
+\end{bmatrix}
++
+\begin{bmatrix}
+d_u u \\
+d_v v \\
+d_r r
+\end{bmatrix}
+=
+\begin{bmatrix}
+T_P+T_S \\
+0 \\
+\ell(T_P-T_S)
+\end{bmatrix}.
+~~~
+
+Reading the rows from top to bottom, we substitute the profile values and the 0.295 m thruster lever arm, then solve for each acceleration.
+
+~~~math
+\begin{aligned}
+\text{Surge}\quad \dot{u} &= \frac{T_P+T_S+30vr-10u}{20}, \\[4pt]
+\text{Sway}\quad \dot{v} &= \frac{-20ur-15v}{30}, \\[4pt]
+\text{Yaw}\quad \dot{r} &= \frac{0.295(T_P-T_S)-10uv-2r}{4}.
+\end{aligned}
+~~~
+
+Even with zero applied sideways thrust, forward motion combined with turning can produce sway acceleration through the product of surge velocity **u** and yaw rate **r**.
+
 ## Stability Analysis
 
 ## Controller Design
